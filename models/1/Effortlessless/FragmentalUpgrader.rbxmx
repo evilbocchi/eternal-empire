@@ -4234,7 +4234,7 @@
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
           <ContentId name="Texture">
-            <url>rbxassetid://107952546587557</url>
+            <url>rbxassetid://11973936966</url>
           </ContentId>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.500499 0 0 1 1 0 </NumberSequence>
@@ -4291,7 +4291,7 @@
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
           <ContentId name="Texture">
-            <url>rbxassetid://107952546587557</url>
+            <url>rbxassetid://11973936966</url>
           </ContentId>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0.66875 0 0.50186795 0 0 1 0.6625 0 </NumberSequence>

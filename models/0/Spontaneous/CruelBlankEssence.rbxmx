@@ -8,7 +8,7 @@
       <token name="LevelOfDetail">0</token>
       <CoordinateFrame name="ModelMeshCFrame">
         <X>0</X>
-        <Y>0</Y>
+        <Y>0.22371674</Y>
         <Z>0</Z>
         <R00>1</R00>
         <R01>0</R01>
@@ -34,11 +34,11 @@
       <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
       <int64 name="SourceAssetId">14045960407</int64>
       <BinaryString name="Tags"></BinaryString>
-      <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c67</UniqueId>
+      <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a2</UniqueId>
       <OptionalCoordinateFrame name="WorldPivotData">
         <CFrame>
           <X>249</X>
-          <Y>6.000001</Y>
+          <Y>5.999998</Y>
           <Z>-117</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -68,7 +68,7 @@
         <token name="BottomSurfaceInput">0</token>
         <CoordinateFrame name="CFrame">
           <X>249</X>
-          <Y>1.5000005</Y>
+          <Y>1.4999976</Y>
           <Z>-117</Z>
           <R00>-0.8660254</R00>
           <R01>0</R01>
@@ -145,7 +145,7 @@
         <token name="TopSurface">3</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
-        <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c68</UniqueId>
+        <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a3</UniqueId>
         <Vector3 name="Velocity">
           <X>0</X>
           <Y>0</Y>
@@ -169,7 +169,7 @@
         <token name="BottomSurfaceInput">0</token>
         <CoordinateFrame name="CFrame">
           <X>249</X>
-          <Y>6.000001</Y>
+          <Y>5.999998</Y>
           <Z>-117</Z>
           <R00>-1</R00>
           <R01>0</R01>
@@ -246,7 +246,7 @@
         <token name="TopSurface">3</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
-        <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c69</UniqueId>
+        <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a4</UniqueId>
         <Vector3 name="Velocity">
           <X>0</X>
           <Y>0</Y>
@@ -278,22 +278,22 @@
           <int64 name="SourceAssetId">2884478027</int64>
           <BinaryString name="Tags"></BinaryString>
           <double name="TimePosition">0</double>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c6a</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a5</UniqueId>
           <float name="Volume">0.625</float>
         </Properties>
       </Item>
       <Item class="ParticleEmitter" referent="4">
         <Properties>
-          <string name="Name">GlitchEffect</string>
+          <string name="Name">ParticleEmitter</string>
           <Vector3 name="Acceleration">
             <X>0</X>
             <Y>0</Y>
             <Z>0</Z>
           </Vector3>
-          <BinaryString name="AttributesSerialize"></BinaryString>
-          <float name="Brightness">1</float>
+          <BinaryString name="AttributesSerialize">AQAAAAoAAABfaGNJRUFTdFNQAhAAAABhUE0yZmFrQWxlOWU4WGRs</BinaryString>
+          <float name="Brightness">1.17</float>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-          <ColorSequence name="Color">0 0.6666667 0 0 0 1 0.6666667 0 0 0 </ColorSequence>
+          <ColorSequence name="Color">0 1 0 0 0 1 1 0 0 0 </ColorSequence>
           <float name="Drag">0</float>
           <token name="EmissionDirection">1</token>
           <bool name="Enabled">true</bool>
@@ -305,13 +305,13 @@
           <int name="FlipbookSizeX">1</int>
           <int name="FlipbookSizeY">1</int>
           <bool name="FlipbookStartRandom">false</bool>
-          <UniqueId name="HistoryId">4b205ba7c816e64508712416000581a9</UniqueId>
-          <NumberRange name="Lifetime">0.01 0.05 </NumberRange>
-          <float name="LightEmission">5</float>
-          <float name="LightInfluence">1</float>
+          <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+          <NumberRange name="Lifetime">0.05 0.1 </NumberRange>
+          <float name="LightEmission">0</float>
+          <float name="LightInfluence">0</float>
           <bool name="LockedToPart">false</bool>
           <token name="Orientation">0</token>
-          <float name="Rate">50</float>
+          <float name="Rate">20</float>
           <NumberRange name="RotSpeed">0 0 </NumberRange>
           <NumberRange name="Rotation">0 0 </NumberRange>
           <bool name="DefinesCapabilities">false</bool>
@@ -319,24 +319,24 @@
           <token name="ShapeInOut">0</token>
           <float name="ShapePartial">1</float>
           <token name="ShapeStyle">0</token>
-          <NumberSequence name="Size">0 5 0 1 5 0 </NumberSequence>
-          <int64 name="SourceAssetId">-1</int64>
+          <NumberSequence name="Size">0 8 0 1 8 0 </NumberSequence>
+          <int64 name="SourceAssetId">0</int64>
           <NumberRange name="Speed">0 0 </NumberRange>
           <Vector2 name="SpreadAngle">
             <X>0</X>
             <Y>0</Y>
           </Vector2>
-          <NumberSequence name="Squash">0 0 0 0.06545454 -0.6374998 0 0.124848485 -0.07499981 0 0.19757576 -1.3500001 0 0.22909091 0.52499986 0 0.3078788 -0.7125001 0 0.36727273 0.375 0 0.4339394 -1.0875002 0 0.47272727 0.1875 0 0.53333336 -0.97500014 0 0.5793939 0.71249986 0 0.61939394 -0.41250014 0 0.67757577 0.2624998 0 0.73454547 -0.8249998 0 0.7975758 0.375 0 0.86545455 -0.3375001 0 0.93939394 -1.6125001 0 1 0 0 </NumberSequence>
-          <BinaryString name="Tags"></BinaryString>
+          <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
+          <BinaryString name="Tags">X3Rjd29vQkM=</BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://7948622114</uri>
+            <uri>rbxassetid://10216044269</uri>
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 1 0 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c6b</UniqueId>
-          <float name="VelocityInheritance">0</float>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a6</UniqueId>
+          <float name="VelocityInheritance">1</float>
           <bool name="WindAffectsDrag">false</bool>
-          <float name="ZOffset">5</float>
+          <float name="ZOffset">-3</float>
         </Properties>
       </Item>
     </Item>
@@ -357,7 +357,7 @@
         <token name="BottomSurfaceInput">0</token>
         <CoordinateFrame name="CFrame">
           <X>249</X>
-          <Y>10.500001</Y>
+          <Y>10.499998</Y>
           <Z>-117</Z>
           <R00>0</R00>
           <R01>0.25881907</R01>
@@ -458,7 +458,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
-        <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c6c</UniqueId>
+        <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a7</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0.0038760996</X>
           <Y>0.0052209985</Y>
@@ -533,7 +533,7 @@
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.116564415 0.704918 0 0.65490794 0.73224044 0 1 1 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c6d</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a8</UniqueId>
           <float name="VelocityInheritance">0</float>
           <bool name="WindAffectsDrag">false</bool>
           <float name="ZOffset">-3</float>
@@ -590,7 +590,7 @@
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.116564415 0.704918 0 0.65490794 0.73224044 0 1 1 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c6e</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017a9</UniqueId>
           <float name="VelocityInheritance">0</float>
           <bool name="WindAffectsDrag">false</bool>
           <float name="ZOffset">-1</float>
@@ -647,7 +647,7 @@
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.116564415 0.704918 0 0.65490794 0.73224044 0 1 1 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c6f</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017aa</UniqueId>
           <float name="VelocityInheritance">0</float>
           <bool name="WindAffectsDrag">false</bool>
           <float name="ZOffset">4</float>
@@ -704,7 +704,7 @@
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 1 0 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c70</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017ab</UniqueId>
           <float name="VelocityInheritance">0</float>
           <bool name="WindAffectsDrag">false</bool>
           <float name="ZOffset">-10</float>
@@ -761,7 +761,7 @@
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.3 0 0 0.75 0 0 1 1 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c71</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017ac</UniqueId>
           <float name="VelocityInheritance">0</float>
           <bool name="WindAffectsDrag">false</bool>
           <float name="ZOffset">5</float>
@@ -784,7 +784,7 @@
         <token name="BottomSurfaceInput">0</token>
         <CoordinateFrame name="CFrame">
           <X>249</X>
-          <Y>3.0000005</Y>
+          <Y>2.9999976</Y>
           <Z>-117</Z>
           <R00>-0.8660254</R00>
           <R01>0</R01>
@@ -861,7 +861,7 @@
         <token name="TopSurface">3</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
-        <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c72</UniqueId>
+        <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017ad</UniqueId>
         <Vector3 name="Velocity">
           <X>0</X>
           <Y>0</Y>
@@ -885,7 +885,7 @@
         <token name="BottomSurfaceInput">0</token>
         <CoordinateFrame name="CFrame">
           <X>249</X>
-          <Y>2.5000005</Y>
+          <Y>2.4999976</Y>
           <Z>-117</Z>
           <R00>-0.9659258</R00>
           <R01>0</R01>
@@ -962,7 +962,7 @@
         <token name="TopSurface">3</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
-        <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c73</UniqueId>
+        <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017ae</UniqueId>
         <Vector3 name="Velocity">
           <X>0</X>
           <Y>0</Y>
@@ -986,7 +986,7 @@
         <token name="BottomSurfaceInput">0</token>
         <CoordinateFrame name="CFrame">
           <X>249</X>
-          <Y>6.2500005</Y>
+          <Y>6.2499976</Y>
           <Z>-117</Z>
           <R00>-0.8660254</R00>
           <R01>0</R01>
@@ -1063,7 +1063,7 @@
         <token name="TopSurface">3</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
-        <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c74</UniqueId>
+        <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017af</UniqueId>
         <Vector3 name="Velocity">
           <X>0</X>
           <Y>0</Y>
@@ -1116,7 +1116,7 @@
             <X>1</X>
             <Y>1</Y>
           </Vector2>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003c75</UniqueId>
+          <UniqueId name="UniqueId">505a270d784fdbf60a930f53000017b0</UniqueId>
           <int name="ZIndex">1</int>
         </Properties>
       </Item>

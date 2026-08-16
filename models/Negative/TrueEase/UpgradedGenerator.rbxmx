@@ -3612,7 +3612,7 @@
           <bool name="AcousticSimulationEnabled">true</bool>
           <BinaryString name="AttributesSerialize"></BinaryString>
           <Content name="AudioContent">
-            <uri>rbxassetid://124615175144208</uri>
+            <uri>rbxassetid://9058608778</uri>
           </Content>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a793</UniqueId>
@@ -3628,7 +3628,7 @@
           <token name="RollOffMode">0</token>
           <bool name="DefinesCapabilities">false</bool>
           <Ref name="SoundGroup">null</Ref>
-          <int64 name="SourceAssetId">124615175144208</int64>
+          <int64 name="SourceAssetId">9058608778</int64>
           <BinaryString name="Tags"></BinaryString>
           <double name="TimePosition">0</double>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006b75</UniqueId>
