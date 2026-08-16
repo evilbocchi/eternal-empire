@@ -1047,7 +1047,7 @@
           <float name="StudsPerTileV">2.25</float>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://13521197654</uri>
+            <uri>rbxassetid://119481633286272</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -1100,7 +1100,7 @@
           <float name="StudsPerTileV">2.25</float>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://13521197654</uri>
+            <uri>rbxassetid://119481633286272</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

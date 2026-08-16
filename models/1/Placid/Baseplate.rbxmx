@@ -3806,6 +3806,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4053,114 +4054,8 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Texture" referent="44">
-        <Properties>
-          <string name="Name">Texture</string>
-          <BinaryString name="AttributesSerialize"></BinaryString>
-          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-          <Color3 name="Color3">
-            <R>1</R>
-            <G>1</G>
-            <B>1</B>
-          </Color3>
-          <token name="Face">5</token>
-          <UniqueId name="HistoryId">32767ca95bea1581085c00db0002afe7</UniqueId>
-          <Content name="MetalnessMapContent">
-            <null>
-            </null>
-          </Content>
-          <Content name="NormalMapContent">
-            <null>
-            </null>
-          </Content>
-          <float name="OffsetStudsU">1.5</float>
-          <float name="OffsetStudsV">0</float>
-          <float name="Rotation">0</float>
-          <Content name="RoughnessMapContent">
-            <null>
-            </null>
-          </Content>
-          <bool name="DefinesCapabilities">false</bool>
-          <int64 name="SourceAssetId">-1</int64>
-          <float name="StudsPerTileU">2.25</float>
-          <float name="StudsPerTileV">2.25</float>
-          <BinaryString name="Tags"></BinaryString>
-          <Content name="TextureContent">
-            <uri>rbxassetid://13521197654</uri>
-          </Content>
-          <ContentId name="TexturePack">
-            <null>
-            </null>
-          </ContentId>
-          <string name="TexturePackMetadata"></string>
-          <float name="Transparency">0.9</float>
-          <Vector2 name="UVOffset">
-            <X>0</X>
-            <Y>0</Y>
-          </Vector2>
-          <Vector2 name="UVScale">
-            <X>1</X>
-            <Y>1</Y>
-          </Vector2>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000455c</UniqueId>
-          <int name="ZIndex">1</int>
-        </Properties>
-      </Item>
-      <Item class="Texture" referent="45">
-        <Properties>
-          <string name="Name">Texture</string>
-          <BinaryString name="AttributesSerialize"></BinaryString>
-          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-          <Color3 name="Color3">
-            <R>1</R>
-            <G>1</G>
-            <B>1</B>
-          </Color3>
-          <token name="Face">2</token>
-          <UniqueId name="HistoryId">32767ca95bea1581085c00db0002afe8</UniqueId>
-          <Content name="MetalnessMapContent">
-            <null>
-            </null>
-          </Content>
-          <Content name="NormalMapContent">
-            <null>
-            </null>
-          </Content>
-          <float name="OffsetStudsU">1.5</float>
-          <float name="OffsetStudsV">0</float>
-          <float name="Rotation">0</float>
-          <Content name="RoughnessMapContent">
-            <null>
-            </null>
-          </Content>
-          <bool name="DefinesCapabilities">false</bool>
-          <int64 name="SourceAssetId">-1</int64>
-          <float name="StudsPerTileU">2.25</float>
-          <float name="StudsPerTileV">2.25</float>
-          <BinaryString name="Tags"></BinaryString>
-          <Content name="TextureContent">
-            <uri>rbxassetid://13521197654</uri>
-          </Content>
-          <ContentId name="TexturePack">
-            <null>
-            </null>
-          </ContentId>
-          <string name="TexturePackMetadata"></string>
-          <float name="Transparency">0.9</float>
-          <Vector2 name="UVOffset">
-            <X>0</X>
-            <Y>0</Y>
-          </Vector2>
-          <Vector2 name="UVScale">
-            <X>1</X>
-            <Y>1</Y>
-          </Vector2>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000455d</UniqueId>
-          <int name="ZIndex">1</int>
-        </Properties>
-      </Item>
     </Item>
-    <Item class="Part" referent="46">
+    <Item class="Part" referent="44">
       <Properties>
         <string name="Name">Ghost</string>
         <bool name="Anchored">true</bool>

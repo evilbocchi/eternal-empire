@@ -44032,57 +44032,7 @@
           <bool name="Visible">false</bool>
         </Properties>
       </Item>
-      <Item class="Decal" referent="431">
-        <Properties>
-          <string name="Name">Decal</string>
-          <BinaryString name="AttributesSerialize"></BinaryString>
-          <bool name="AutoLocalize">true</bool>
-          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-          <Color3 name="Color3">
-            <R>1</R>
-            <G>1</G>
-            <B>1</B>
-          </Color3>
-          <token name="Face">1</token>
-          <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a62a</UniqueId>
-          <Content name="MetalnessMapContent">
-            <null>
-            </null>
-          </Content>
-          <Content name="NormalMapContent">
-            <null>
-            </null>
-          </Content>
-          <float name="Rotation">0</float>
-          <Content name="RoughnessMapContent">
-            <null>
-            </null>
-          </Content>
-          <bool name="DefinesCapabilities">false</bool>
-          <int64 name="SourceAssetId">-1</int64>
-          <BinaryString name="Tags"></BinaryString>
-          <Content name="TextureContent">
-            <uri>rbxassetid://13521197654</uri>
-          </Content>
-          <ContentId name="TexturePack">
-            <null>
-            </null>
-          </ContentId>
-          <string name="TexturePackMetadata"></string>
-          <float name="Transparency">0.95</float>
-          <Vector2 name="UVOffset">
-            <X>0</X>
-            <Y>0</Y>
-          </Vector2>
-          <Vector2 name="UVScale">
-            <X>1</X>
-            <Y>1</Y>
-          </Vector2>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006932</UniqueId>
-          <int name="ZIndex">1</int>
-        </Properties>
-      </Item>
-      <Item class="Attachment" referent="432">
+      <Item class="Attachment" referent="431">
         <Properties>
           <string name="Name">Attachment0</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
@@ -44110,7 +44060,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Part" referent="433">
+    <Item class="Part" referent="432">
       <Properties>
         <string name="Name">Laser</string>
         <bool name="Anchored">true</bool>
@@ -44211,7 +44161,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="434">
+    <Item class="Part" referent="433">
       <Properties>
         <string name="Name">FakeLaser</string>
         <bool name="Anchored">true</bool>
@@ -44311,7 +44261,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Texture" referent="435">
+      <Item class="Texture" referent="434">
         <Properties>
           <string name="Name">Texture</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
@@ -44366,7 +44316,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="UnionOperation" referent="436">
+    <Item class="UnionOperation" referent="435">
       <Properties>
         <string name="Name">Ghost</string>
         <SharedString name="AeroMeshData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
@@ -44509,7 +44459,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="437">
+    <Item class="Part" referent="436">
       <Properties>
         <string name="Name">Antighost</string>
         <bool name="Anchored">true</bool>
@@ -44610,7 +44560,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="438">
+    <Item class="Part" referent="437">
       <Properties>
         <string name="Name">Antighost</string>
         <bool name="Anchored">true</bool>
@@ -44711,7 +44661,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="439">
+    <Item class="Part" referent="438">
       <Properties>
         <string name="Name">Antighost</string>
         <bool name="Anchored">true</bool>
@@ -44812,7 +44762,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="440">
+    <Item class="Part" referent="439">
       <Properties>
         <string name="Name">Antighost</string>
         <bool name="Anchored">true</bool>
