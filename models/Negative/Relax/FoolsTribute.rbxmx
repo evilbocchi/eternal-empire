@@ -354,39 +354,6 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Beam" referent="5">
-        <Properties>
-          <string name="Name">Beam</string>
-          <Ref name="Attachment0">6</Ref>
-          <Ref name="Attachment1">7</Ref>
-          <BinaryString name="AttributesSerialize">AgAAABcAAABSb2pvX1RhcmdldF9BdHRhY2htZW50MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDY1NDMXAAAAUm9qb19UYXJnZXRfQXR0YWNobWVudDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA2NTQ0</BinaryString>
-          <float name="Brightness">1</float>
-          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-          <ColorSequence name="Color">0 1 0.98039216 0.69803923 0 1 1 0.98039216 0.69803923 0 </ColorSequence>
-          <float name="CurveSize0">1</float>
-          <float name="CurveSize1">1</float>
-          <bool name="Enabled">true</bool>
-          <bool name="FaceCamera">true</bool>
-          <UniqueId name="HistoryId">32767ca95bea1581085c00db00029d15</UniqueId>
-          <float name="LightEmission">1</float>
-          <float name="LightInfluence">1</float>
-          <bool name="DefinesCapabilities">false</bool>
-          <int name="Segments">1</int>
-          <int64 name="SourceAssetId">-1</int64>
-          <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=3098653379</uri>
-          </Content>
-          <float name="TextureLength">3</float>
-          <token name="TextureMode">1</token>
-          <float name="TextureSpeed">-0.5</float>
-          <NumberSequence name="Transparency">0 0.7 0 1 0.7 0 </NumberSequence>
-          <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006542</UniqueId>
-          <float name="Width0">9</float>
-          <float name="Width1">0</float>
-          <float name="ZOffset">0</float>
-        </Properties>
-      </Item>
       <Item class="Attachment" referent="6">
         <Properties>
           <string name="Name">Attachment</string>
@@ -1437,7 +1404,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://13054817910</uri>
+            <uri>rbxassetid://119792969266351</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
