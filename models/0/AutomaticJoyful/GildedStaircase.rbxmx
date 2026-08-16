@@ -6350,7 +6350,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16007879496</uri>
+            <uri>rbxassetid://79123992113992</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6400,7 +6400,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16007879496</uri>
+            <uri>rbxassetid://79123992113992</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6450,7 +6450,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16007879496</uri>
+            <uri>rbxassetid://79123992113992</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6500,7 +6500,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16007879496</uri>
+            <uri>rbxassetid://79123992113992</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6550,7 +6550,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16007879496</uri>
+            <uri>rbxassetid://79123992113992</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6600,7 +6600,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16007879496</uri>
+            <uri>rbxassetid://79123992113992</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -16626,7 +16626,7 @@
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://11973936966</uri>
+            <uri>rbxassetid://107952546587557</uri>
           </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0.66875 0 0.50186795 0 0 1 0.6625 0 </NumberSequence>

@@ -174,7 +174,7 @@
           <token name="RollOffMode">0</token>
           <bool name="DefinesCapabilities">false</bool>
           <Ref name="SoundGroup">null</Ref>
-          <int64 name="SourceAssetId">9058608778</int64>
+          <int64 name="SourceAssetId">124615175144208</int64>
           <BinaryString name="Tags"></BinaryString>
           <double name="TimePosition">0</double>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000217d</UniqueId>
@@ -312,7 +312,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://16257720532</uri>
+            <uri>rbxassetid://104064409008128</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

@@ -3362,7 +3362,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://6383341655</uri>
+            <uri>rbxassetid://109735595379843</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -3412,7 +3412,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://6383341655</uri>
+            <uri>rbxassetid://109735595379843</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

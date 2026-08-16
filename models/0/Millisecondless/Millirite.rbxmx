@@ -263,7 +263,7 @@
         <int64 name="SourceAssetId">3582670337</int64>
         <BinaryString name="Tags"></BinaryString>
         <Content name="TextureContent">
-          <uri>rbxassetid://17129063538</uri>
+          <uri>rbxassetid://72160367262785</uri>
         </Content>
         <float name="TopParamA">-0.5</float>
         <float name="TopParamB">0.5</float>
@@ -327,7 +327,7 @@
           <float name="StudsPerTileV">5</float>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>rbxassetid://17129063538</uri>
+            <uri>rbxassetid://72160367262785</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
