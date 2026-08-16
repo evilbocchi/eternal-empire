@@ -669,9 +669,9 @@ end
         <Item class="Animation" referent="4">
           <Properties>
             <string name="Name">WalkAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=180426354</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=180426354</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce00025457</UniqueId>
@@ -722,9 +722,9 @@ end
         <Item class="Animation" referent="8">
           <Properties>
             <string name="Name">RunAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=180426354</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=180426354</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce00025459</UniqueId>
@@ -750,9 +750,9 @@ end
         <Item class="Animation" referent="10">
           <Properties>
             <string name="Name">JumpAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=125750702</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=125750702</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce0002545b</UniqueId>
@@ -778,9 +778,9 @@ end
         <Item class="Animation" referent="12">
           <Properties>
             <string name="Name">FallAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=180436148</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=180436148</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce00025461</UniqueId>
@@ -806,9 +806,9 @@ end
         <Item class="Animation" referent="14">
           <Properties>
             <string name="Name">ToolNoneAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=182393478</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=182393478</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce0002545f</UniqueId>
@@ -834,9 +834,9 @@ end
         <Item class="Animation" referent="16">
           <Properties>
             <string name="Name">SitAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=178130996</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=178130996</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce00025463</UniqueId>
@@ -862,9 +862,9 @@ end
         <Item class="Animation" referent="18">
           <Properties>
             <string name="Name">ClimbAnim</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=180436334</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=180436334</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce0002545d</UniqueId>
@@ -890,9 +890,9 @@ end
         <Item class="Animation" referent="20">
           <Properties>
             <string name="Name">Animation1</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=180435571</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=180435571</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce00025452</UniqueId>
@@ -918,9 +918,9 @@ end
         <Item class="Animation" referent="22">
           <Properties>
             <string name="Name">Animation2</string>
-            <ContentId name="AnimationId">
-              <url>http://www.roblox.com/asset/?id=180435792</url>
-            </ContentId>
+            <Content name="AnimationContent">
+              <uri>http://www.roblox.com/asset/?id=180435792</uri>
+            </Content>
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">258057379567f0d4086165ce00025454</UniqueId>
@@ -2131,6 +2131,7 @@ end
         <Properties>
           <string name="Name">roblox</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -2327,6 +2328,7 @@ end
         <Properties>
           <string name="Name">face</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -2352,7 +2354,7 @@ end
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=144080495</uri>
+            <uri>rbxassetid://144080495</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -2432,10 +2434,10 @@ end
           <BinaryString name="AttributesSerialize"></BinaryString>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <UniqueId name="HistoryId">258057379567f0d4086165ce00025728</UniqueId>
-          <ContentId name="MeshId">
+          <Content name="MeshContent">
             <null>
             </null>
-          </ContentId>
+          </Content>
           <token name="MeshType">0</token>
           <Vector3 name="Offset">
             <X>0</X>
@@ -2450,10 +2452,10 @@ end
           </Vector3>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="TextureId">
+          <Content name="TextureContent">
             <null>
             </null>
-          </ContentId>
+          </Content>
           <UniqueId name="UniqueId">13e83bfaa6d820200a48fc2c0000160c</UniqueId>
           <Vector3 name="VertexColor">
             <X>1</X>
