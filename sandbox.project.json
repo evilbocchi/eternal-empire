@@ -229,10 +229,7 @@
                 "PredictiveStreamingMode": {
                     "Enum": 0
                 },
-                "UseNewLuauTypeSolver": "Default"
-            },
-            "$attributes": {
-                "Rojo_Target_CurrentCamera": "17bb492e1a4cdd750a92ee7a00001690"
+                "UseNewLuauTypeSolver": "Enabled"
             }
         }
     },
