@@ -169,6 +169,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000054f1</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.06405157</X>
@@ -1456,9 +1457,9 @@
             <int name="Segments">10</int>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="Texture">
-              <url>http://www.roblox.com/asset/?id=5319767042</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=5319767042</uri>
+            </Content>
             <float name="TextureLength">1</float>
             <token name="TextureMode">0</token>
             <float name="TextureSpeed">1</float>
@@ -1588,6 +1589,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005503</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0.011247313</X>
@@ -2032,6 +2034,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005507</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0.032914333</X>
@@ -2376,6 +2379,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000550a</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.037403278</X>
@@ -2919,6 +2923,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000550f</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0.0000033269328</X>
@@ -3995,6 +4000,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000551a</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0.0000009844581</X>
@@ -8960,6 +8966,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000554a</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.04525906</X>
@@ -9102,6 +9109,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000554b</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.000014010764</X>
@@ -9534,6 +9542,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -9559,7 +9568,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=6383094808</uri>
+            <uri>rbxassetid://6383094808</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -9798,6 +9807,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005552</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.0012194058</X>

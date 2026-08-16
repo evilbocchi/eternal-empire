@@ -411,6 +411,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -436,7 +437,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1667,6 +1668,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1692,7 +1694,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -2822,6 +2824,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -2847,7 +2850,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -4322,6 +4325,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -4347,7 +4351,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -5132,6 +5136,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -5157,7 +5162,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -6388,6 +6393,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -6413,7 +6419,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -7644,6 +7650,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -7669,7 +7676,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -8900,6 +8907,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -8925,7 +8933,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=13971038780</uri>
+              <uri>rbxassetid://13971038780</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>

@@ -167,6 +167,7 @@
           <Properties>
             <string name="Name">key the key key the keyewke</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -192,7 +193,7 @@
             <int64 name="SourceAssetId">108506636984704</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=135529446923575</uri>
+              <uri>rbxassetid://135529446923575</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -317,6 +318,7 @@
           <Properties>
             <string name="Name">key the key key the keyewke</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -342,7 +344,7 @@
             <int64 name="SourceAssetId">108506636984704</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=135529446923575</uri>
+              <uri>rbxassetid://135529446923575</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -467,6 +469,7 @@
           <Properties>
             <string name="Name">Press a Key Difficulty</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -492,7 +495,7 @@
             <int64 name="SourceAssetId">6382750189</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=6382750177</uri>
+              <uri>rbxassetid://6382750177</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1325,6 +1328,7 @@
         <Properties>
           <string name="Name">click the tower matthew click the dang tower</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -1350,7 +1354,7 @@
           <int64 name="SourceAssetId">105672758777824</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=86742780868014</uri>
+            <uri>rbxassetid://86742780868014</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

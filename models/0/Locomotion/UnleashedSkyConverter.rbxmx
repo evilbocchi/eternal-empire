@@ -1809,6 +1809,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000026ea</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.000000019871363</X>
@@ -3507,6 +3508,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -3532,7 +3534,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=14037195364</uri>
+            <uri>rbxassetid://14037195364</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -4175,6 +4177,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700002703</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.000000019871363</X>

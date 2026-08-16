@@ -3150,9 +3150,9 @@
             </Vector2>
             <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
             <BinaryString name="Tags">RWZmZWN0</BinaryString>
-            <ContentId name="Texture">
-              <url>rbxassetid://14242386178</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>rbxassetid://14242386178</uri>
+            </Content>
             <float name="TimeScale">1</float>
             <NumberSequence name="Transparency">0 0 0 0.9862843 0 0 1 1 0 </NumberSequence>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000020d4</UniqueId>
@@ -3308,9 +3308,9 @@
             </Vector2>
             <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
             <BinaryString name="Tags">RWZmZWN0</BinaryString>
-            <ContentId name="Texture">
-              <url>rbxassetid://14198026924</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>rbxassetid://14198026924</uri>
+            </Content>
             <float name="TimeScale">1</float>
             <NumberSequence name="Transparency">0 0 0 0.9862843 0 0 1 1 0 </NumberSequence>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000020d6</UniqueId>
@@ -6479,6 +6479,7 @@
         <Properties>
           <string name="Name">Texture</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -6508,7 +6509,7 @@
           <float name="StudsPerTileV">2.25</float>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=15674739962</uri>
+            <uri>rbxassetid://15674739962</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6532,6 +6533,7 @@
         <Properties>
           <string name="Name">Texture</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -6627,9 +6629,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=15674739962</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=15674739962</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0.5 0 0 0.75 0 0.1 0.9 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000020fa</UniqueId>

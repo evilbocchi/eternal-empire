@@ -6350,6 +6350,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -6375,7 +6376,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=12646657197</uri>
+            <uri>rbxassetid://12646657197</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6563,9 +6564,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=242109931</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=242109931</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.153 0 0 0.838 0 0 0.89900255 0.39999998 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003d8e</UniqueId>

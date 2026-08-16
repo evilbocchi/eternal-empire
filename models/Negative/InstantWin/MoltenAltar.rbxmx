@@ -1264,6 +1264,7 @@
           <Properties>
             <string name="Name">Texture</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1293,7 +1294,7 @@
             <float name="StudsPerTileV">0.12935807</float>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=319942978</uri>
+              <uri>rbxassetid://319942978</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1317,6 +1318,7 @@
           <Properties>
             <string name="Name">Texture</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1346,7 +1348,7 @@
             <float name="StudsPerTileV">0.12935807</float>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=319942978</uri>
+              <uri>rbxassetid://319942978</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1370,6 +1372,7 @@
           <Properties>
             <string name="Name">Texture</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1399,7 +1402,7 @@
             <float name="StudsPerTileV">0.12935807</float>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=319942978</uri>
+              <uri>rbxassetid://319942978</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1423,6 +1426,7 @@
           <Properties>
             <string name="Name">Texture</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1452,7 +1456,7 @@
             <float name="StudsPerTileV">0.12935807</float>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=319942978</uri>
+              <uri>rbxassetid://319942978</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1476,6 +1480,7 @@
           <Properties>
             <string name="Name">Texture</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1505,7 +1510,7 @@
             <float name="StudsPerTileV">0.12935807</float>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=319942978</uri>
+              <uri>rbxassetid://319942978</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -1529,6 +1534,7 @@
           <Properties>
             <string name="Name">Texture</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1558,7 +1564,7 @@
             <float name="StudsPerTileV">0.12935807</float>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=319942978</uri>
+              <uri>rbxassetid://319942978</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -2983,6 +2989,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -5397,9 +5404,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=303195022</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=303195022</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.76258993 0.22499996 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006048</UniqueId>
@@ -5454,9 +5461,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=248625108</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=248625108</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.13253012 0.54375 0 0.32092005 0.73749995 0 0.38773277 0 0 0.46878424 0.725 0 0.5224535 0.45625 0 0.61555314 0.6375 0 0.6396495 0 0 0.7447974 0.525 0 1 0 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006049</UniqueId>
@@ -5554,9 +5561,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=303195022</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=303195022</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.76258993 0.22499996 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000604c</UniqueId>
@@ -5986,6 +5993,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006050</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0</X>
@@ -6734,6 +6742,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006057</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0</X>
@@ -7756,9 +7765,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=303195022</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=303195022</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.76258993 0.22499996 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006063</UniqueId>
@@ -7813,9 +7822,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=248625108</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=248625108</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.13253012 0.54375 0 0.32092005 0.73749995 0 0.38773277 0 0 0.46878424 0.725 0 0.5224535 0.45625 0 0.61555314 0.6375 0 0.6396495 0 0 0.7447974 0.525 0 1 0 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006064</UniqueId>
@@ -7892,9 +7901,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=303195022</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=303195022</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.76258993 0.22499996 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006066</UniqueId>
@@ -8071,9 +8080,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://242292318</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://242292318</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 1 0 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006069</UniqueId>

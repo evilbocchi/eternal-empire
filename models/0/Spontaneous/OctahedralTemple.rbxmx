@@ -12082,6 +12082,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003aba</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0</X>
@@ -13061,9 +13062,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://243160943</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://243160943</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 1 0 0.16666667 0.08125001 0 0.3469388 0.14999998 0 0.5975057 0.25624996 0 0.80045354 0.33749998 0 0.95351475 0.39999998 0 1 1 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003ac4</UniqueId>
@@ -14322,6 +14323,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003acf</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0</X>
@@ -15266,6 +15268,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0.9</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003ad8</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>0</X>
@@ -15364,9 +15367,9 @@
           <int name="Segments">30</int>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://1191605952</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://1191605952</uri>
+          </Content>
           <float name="TextureLength">0.1</float>
           <token name="TextureMode">0</token>
           <float name="TextureSpeed">0.05</float>
@@ -15423,9 +15426,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 0.06545454 -0.6374998 0 0.124848485 -0.07499981 0 0.19757576 -1.3500001 0 0.22909091 0.52499986 0 0.3078788 -0.7125001 0 0.36727273 0.375 0 0.4339394 -1.0875002 0 0.47272727 0.1875 0 0.53333336 -0.97500014 0 0.5793939 0.71249986 0 0.61939394 -0.41250014 0 0.67757577 0.2624998 0 0.73454547 -0.8249998 0 0.7975758 0.375 0 0.86545455 -0.3375001 0 0.93939394 -1.6125001 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://7948622114</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://7948622114</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 1 0 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003adc</UniqueId>
@@ -29774,6 +29777,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -29799,7 +29803,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=12646657197</uri>
+            <uri>rbxassetid://12646657197</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

@@ -3107,9 +3107,9 @@
             <int name="Segments">10</int>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="Texture">
-              <url>http://www.roblox.com/asset/?id=5309397920</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=5309397920</uri>
+            </Content>
             <float name="TextureLength">1</float>
             <token name="TextureMode">0</token>
             <float name="TextureSpeed">1</float>
@@ -5549,6 +5549,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -5574,7 +5575,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=8220903848</uri>
+            <uri>rbxassetid://8220903848</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

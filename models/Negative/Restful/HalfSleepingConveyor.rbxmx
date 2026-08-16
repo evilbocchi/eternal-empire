@@ -715,6 +715,7 @@
         <Properties>
           <string name="Name">Texture</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -744,7 +745,7 @@
           <float name="StudsPerTileV">3</float>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=15097557171</uri>
+            <uri>rbxassetid://15097557171</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

@@ -237,9 +237,9 @@
               <BinaryString name="AttributesSerialize"></BinaryString>
               <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
               <UniqueId name="HistoryId">2fd658b55a0b6e2508ebf0990005d636</UniqueId>
-              <ContentId name="MeshId">
-                <url>rbxassetid://15344333890</url>
-              </ContentId>
+              <Content name="MeshContent">
+                <uri>rbxassetid://15344333890</uri>
+              </Content>
               <token name="MeshType">5</token>
               <Vector3 name="Offset">
                 <X>0</X>
@@ -254,10 +254,10 @@
               </Vector3>
               <int64 name="SourceAssetId">-1</int64>
               <BinaryString name="Tags"></BinaryString>
-              <ContentId name="TextureId">
+              <Content name="TextureContent">
                 <null>
                 </null>
-              </ContentId>
+              </Content>
               <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700004b2d</UniqueId>
               <Vector3 name="VertexColor">
                 <X>1</X>
@@ -431,10 +431,10 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">2fd658b55a0b6e2508ebf0990005d609</UniqueId>
-            <ContentId name="MeshId">
+            <Content name="MeshContent">
               <null>
               </null>
-            </ContentId>
+            </Content>
             <token name="MeshType">0</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -449,10 +449,10 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
+            <Content name="TextureContent">
               <null>
               </null>
-            </ContentId>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700004b32</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -573,6 +573,7 @@
           <Properties>
             <string name="Name">face</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1449,6 +1450,7 @@
           <Properties>
             <string name="Name">Decal</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -1474,7 +1476,7 @@
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=7887300566</uri>
+              <uri>rbxassetid://7887300566</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -3213,6 +3215,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -3238,7 +3241,7 @@
           <int64 name="SourceAssetId">14813035548</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=14813035529</uri>
+            <uri>rbxassetid://14813035529</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

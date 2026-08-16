@@ -560,6 +560,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -585,7 +586,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=12646657197</uri>
+            <uri>rbxassetid://12646657197</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -609,6 +610,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -634,7 +636,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=12646657197</uri>
+            <uri>rbxassetid://12646657197</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -4233,9 +4235,9 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://10316078099</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://10316078099</uri>
+          </Content>
           <float name="TimeScale">0.9</float>
           <NumberSequence name="Transparency">0 0 0 1 0 0 </NumberSequence>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000397c</UniqueId>
@@ -4665,6 +4667,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003980</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -6282,6 +6285,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003994</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -6424,6 +6428,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003995</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -6566,6 +6571,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003996</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -6708,6 +6714,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003997</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -6850,6 +6857,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003998</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -6992,6 +7000,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700003999</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7134,6 +7143,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000399a</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7276,6 +7286,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000399b</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7418,6 +7429,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000399c</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7560,6 +7572,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000399d</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7702,6 +7715,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000399e</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7844,6 +7858,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000399f</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -7986,6 +8001,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000039a0</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -8128,6 +8144,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000039a1</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -8270,6 +8287,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000039a2</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -8412,6 +8430,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000039a3</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -8554,6 +8573,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000039a4</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.24508667</X>
@@ -8696,6 +8716,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000039a5</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.000000000000000012060084</X>

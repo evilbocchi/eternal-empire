@@ -15314,9 +15314,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db000289b3</UniqueId>
-            <ContentId name="MeshId">
-              <url>rbxasset://fonts/sword.mesh</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>rbxasset://fonts/sword.mesh</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -15331,9 +15331,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>rbxasset://textures/SwordTexture.png</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>rbxasset://textures/SwordTexture.png</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700001f0e</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -15704,6 +15704,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -15729,7 +15730,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=16556628545</uri>
+            <uri>rbxassetid://16556628545</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -15753,6 +15754,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -15778,7 +15780,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=16556628545</uri>
+            <uri>rbxassetid://16556628545</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

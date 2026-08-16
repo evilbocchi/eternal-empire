@@ -1602,6 +1602,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -1627,7 +1628,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=7851469193</uri>
+            <uri>rbxassetid://7851469193</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -2569,9 +2570,9 @@
             </Vector2>
             <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
             <BinaryString name="Tags">RWZmZWN0</BinaryString>
-            <ContentId name="Texture">
-              <url>rbxassetid://5538771868</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>rbxassetid://5538771868</uri>
+            </Content>
             <float name="TimeScale">1</float>
             <NumberSequence name="Transparency">0 0 0 0.600459 0 0 1 1 0 </NumberSequence>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006be5</UniqueId>
@@ -2601,9 +2602,9 @@
           <int name="Segments">10</int>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://6700675302</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://6700675302</uri>
+          </Content>
           <float name="TextureLength">10</float>
           <token name="TextureMode">0</token>
           <float name="TextureSpeed">10</float>
@@ -2634,9 +2635,9 @@
           <int name="Segments">10</int>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>rbxassetid://6490450937</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>rbxassetid://6490450937</uri>
+          </Content>
           <float name="TextureLength">0.1</float>
           <token name="TextureMode">0</token>
           <float name="TextureSpeed">1</float>
@@ -2719,9 +2720,9 @@
             </Vector2>
             <NumberSequence name="Squash">0 0 0 1 0 0 </NumberSequence>
             <BinaryString name="Tags">RWZmZWN0</BinaryString>
-            <ContentId name="Texture">
-              <url>rbxassetid://5538771868</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>rbxassetid://5538771868</uri>
+            </Content>
             <float name="TimeScale">1</float>
             <NumberSequence name="Transparency">0 0 0 0.600459 0 0 1 1 0 </NumberSequence>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006be9</UniqueId>
@@ -2751,9 +2752,9 @@
           <int name="Segments">10</int>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags">RWZmZWN0</BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=6474806246</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=6474806246</uri>
+          </Content>
           <float name="TextureLength">0.2</float>
           <token name="TextureMode">0</token>
           <float name="TextureSpeed">1</float>

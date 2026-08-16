@@ -637,6 +637,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -1453,6 +1454,69 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005007</UniqueId>
         </Properties>
       </Item>
+      <Item class="Glue" referent="28">
+        <Properties>
+          <string name="Name">Glue</string>
+          <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMDYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADE3YmI0OTJlMWE0Y2RkNzUwYTkyZWU3YTAwMDAwYjFj</BinaryString>
+          <CoordinateFrame name="C0">
+            <X>0</X>
+            <Y>0.375</Y>
+            <Z>0</Z>
+            <R00>-1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>0</R11>
+            <R12>1</R12>
+            <R20>0</R20>
+            <R21>1</R21>
+            <R22>0</R22>
+          </CoordinateFrame>
+          <CoordinateFrame name="C1">
+            <X>-315</X>
+            <Y>8</Y>
+            <Z>-303</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>0</R11>
+            <R12>-1</R12>
+            <R20>0</R20>
+            <R21>1</R21>
+            <R22>0</R22>
+          </CoordinateFrame>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <bool name="Enabled">true</bool>
+          <Vector3 name="F0">
+            <X>3</X>
+            <Y>-3</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="F1">
+            <X>-3</X>
+            <Y>-3</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="F2">
+            <X>-3</X>
+            <Y>3</Y>
+            <Z>0</Z>
+          </Vector3>
+          <Vector3 name="F3">
+            <X>3</X>
+            <Y>3</Y>
+            <Z>0</Z>
+          </Vector3>
+          <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+          <Ref name="Part0">16</Ref>
+          <Ref name="Part1">29</Ref>
+          <bool name="DefinesCapabilities">false</bool>
+          <int64 name="SourceAssetId">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+          <UniqueId name="UniqueId">17bb492e1a4cdd750a92ee7a00000b88</UniqueId>
+        </Properties>
+      </Item>
     </Item>
     <Item class="Part" referent="27">
       <Properties>
@@ -1555,7 +1619,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="28">
+    <Item class="Part" referent="30">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -1655,7 +1719,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Glue" referent="29">
+      <Item class="Glue" referent="31">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMDkRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDFm</BinaryString>
@@ -1710,7 +1774,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">28</Ref>
+          <Ref name="Part0">30</Ref>
           <Ref name="Part1">23</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -1718,7 +1782,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000500a</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="30">
+      <Item class="Glue" referent="32">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMDkRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDIy</BinaryString>
@@ -1773,7 +1837,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">28</Ref>
+          <Ref name="Part0">30</Ref>
           <Ref name="Part1">6</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -1782,7 +1846,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Part" referent="31">
+    <Item class="Part" referent="33">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -1882,7 +1946,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Glue" referent="32">
+      <Item class="Glue" referent="34">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMGMRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDFm</BinaryString>
@@ -1937,7 +2001,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">31</Ref>
+          <Ref name="Part0">33</Ref>
           <Ref name="Part1">23</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -1945,7 +2009,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000500d</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="33">
+      <Item class="Glue" referent="35">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMGMRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDIy</BinaryString>
@@ -2000,7 +2064,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">31</Ref>
+          <Ref name="Part0">33</Ref>
           <Ref name="Part1">6</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2009,7 +2073,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Part" referent="34">
+    <Item class="Part" referent="36">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -2109,7 +2173,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Glue" referent="35">
+      <Item class="Glue" referent="37">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMGYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDFh</BinaryString>
@@ -2164,7 +2228,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">34</Ref>
+          <Ref name="Part0">36</Ref>
           <Ref name="Part1">21</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2172,7 +2236,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005010</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="36">
+      <Item class="Glue" referent="38">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMGYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDFm</BinaryString>
@@ -2227,7 +2291,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">34</Ref>
+          <Ref name="Part0">36</Ref>
           <Ref name="Part1">23</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2235,7 +2299,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005011</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="37">
+      <Item class="Glue" referent="39">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMGYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDIz</BinaryString>
@@ -2290,7 +2354,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">34</Ref>
+          <Ref name="Part0">36</Ref>
           <Ref name="Part1">8</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2298,7 +2362,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005012</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="38">
+      <Item class="Glue" referent="40">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMGYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDM1</BinaryString>
@@ -2353,7 +2417,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">34</Ref>
+          <Ref name="Part0">36</Ref>
           <Ref name="Part1">10</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2362,7 +2426,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Part" referent="39">
+    <Item class="Part" referent="41">
       <Properties>
         <string name="Name">Conveyor</string>
         <bool name="Anchored">true</bool>
@@ -2462,7 +2526,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Attachment" referent="40">
+      <Item class="Attachment" referent="42">
         <Properties>
           <string name="Name">Attachment1</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
@@ -2489,10 +2553,11 @@
           <bool name="Visible">false</bool>
         </Properties>
       </Item>
-      <Item class="Decal" referent="41">
+      <Item class="Decal" referent="43">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -2538,7 +2603,7 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Attachment" referent="42">
+      <Item class="Attachment" referent="44">
         <Properties>
           <string name="Name">Attachment0</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
@@ -2565,7 +2630,7 @@
           <bool name="Visible">false</bool>
         </Properties>
       </Item>
-      <Item class="Glue" referent="43">
+      <Item class="Glue" referent="45">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMTQRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDFj</BinaryString>
@@ -2620,7 +2685,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">39</Ref>
+          <Ref name="Part0">41</Ref>
           <Ref name="Part1">4</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2628,7 +2693,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005018</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="44">
+      <Item class="Glue" referent="46">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMTQRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDFm</BinaryString>
@@ -2683,7 +2748,7 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">39</Ref>
+          <Ref name="Part0">41</Ref>
           <Ref name="Part1">23</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
@@ -2792,7 +2857,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Glue" referent="45">
+      <Item class="Glue" referent="47">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMWERAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDI1</BinaryString>
@@ -2848,7 +2913,7 @@
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
           <Ref name="Part0">21</Ref>
-          <Ref name="Part1">46</Ref>
+          <Ref name="Part1">48</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -2956,7 +3021,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Glue" referent="47">
+      <Item class="Glue" referent="49">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMWMRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDI0</BinaryString>
@@ -3012,7 +3077,7 @@
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
           <Ref name="Part0">4</Ref>
-          <Ref name="Part1">48</Ref>
+          <Ref name="Part1">50</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -3020,7 +3085,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Part" referent="49">
+    <Item class="Part" referent="51">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -3221,7 +3286,7 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Glue" referent="50">
+      <Item class="Glue" referent="52">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMWYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDIy</BinaryString>
@@ -3284,7 +3349,7 @@
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005020</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="51">
+      <Item class="Glue" referent="53">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMWYRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDIz</BinaryString>
@@ -3550,7 +3615,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="48">
+    <Item class="Part" referent="50">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -3651,7 +3716,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="46">
+    <Item class="Part" referent="48">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -3752,7 +3817,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="52">
+    <Item class="Part" referent="54">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -3853,7 +3918,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="53">
+    <Item class="Part" referent="55">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -3953,10 +4018,11 @@
           <Z>0</Z>
         </Vector3>
       </Properties>
-      <Item class="Decal" referent="54">
+      <Item class="Decal" referent="56">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4002,10 +4068,11 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Decal" referent="55">
+      <Item class="Decal" referent="57">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4051,10 +4118,11 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Decal" referent="56">
+      <Item class="Decal" referent="58">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4100,10 +4168,11 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Decal" referent="57">
+      <Item class="Decal" referent="59">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4149,10 +4218,11 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Decal" referent="58">
+      <Item class="Decal" referent="60">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4198,10 +4268,11 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Decal" referent="59">
+      <Item class="Decal" referent="61">
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -4247,7 +4318,7 @@
           <int name="ZIndex">1</int>
         </Properties>
       </Item>
-      <Item class="Glue" referent="60">
+      <Item class="Glue" referent="62">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMjcRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDI2</BinaryString>
@@ -4302,15 +4373,15 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">53</Ref>
-          <Ref name="Part1">52</Ref>
+          <Ref name="Part0">55</Ref>
+          <Ref name="Part1">54</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000502e</UniqueId>
         </Properties>
       </Item>
-      <Item class="Glue" referent="61">
+      <Item class="Glue" referent="63">
         <Properties>
           <string name="Name">Glue</string>
           <BinaryString name="AttributesSerialize">AgAAABEAAABSb2pvX1RhcmdldF9QYXJ0MAIgAAAAMzViZDljNmYzMjdkNzdlZjBhNDhmYjM3MDAwMDUwMjcRAAAAUm9qb19UYXJnZXRfUGFydDECIAAAADM1YmQ5YzZmMzI3ZDc3ZWYwYTQ4ZmIzNzAwMDA1MDMw</BinaryString>
@@ -4365,8 +4436,8 @@
             <Z>0</Z>
           </Vector3>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <Ref name="Part0">53</Ref>
-          <Ref name="Part1">62</Ref>
+          <Ref name="Part0">55</Ref>
+          <Ref name="Part1">64</Ref>
           <bool name="DefinesCapabilities">false</bool>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -4374,7 +4445,7 @@
         </Properties>
       </Item>
     </Item>
-    <Item class="Part" referent="62">
+    <Item class="Part" referent="64">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -4475,7 +4546,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="63">
+    <Item class="Part" referent="65">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -4576,7 +4647,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="64">
+    <Item class="Part" referent="66">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -4677,7 +4748,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="65">
+    <Item class="Part" referent="67">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>
@@ -4778,7 +4849,7 @@
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Part" referent="66">
+    <Item class="Part" referent="68">
       <Properties>
         <string name="Name">Part</string>
         <bool name="Anchored">true</bool>

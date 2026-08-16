@@ -3194,9 +3194,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028158</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -3211,9 +3211,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d69</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -3329,9 +3329,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002815a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -3346,9 +3346,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d6b</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -3464,9 +3464,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002815c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -3481,9 +3481,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d6d</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -3599,9 +3599,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002815e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -3616,9 +3616,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d6f</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -3734,9 +3734,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028160</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -3751,9 +3751,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d71</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -3869,9 +3869,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028162</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -3886,9 +3886,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d73</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4004,9 +4004,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028164</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4021,9 +4021,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d75</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4139,9 +4139,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028166</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4156,9 +4156,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d77</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4274,9 +4274,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028168</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4291,9 +4291,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d79</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4409,9 +4409,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002816a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4426,9 +4426,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d7b</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4544,9 +4544,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002816c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4561,9 +4561,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d7d</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4679,9 +4679,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002816e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4696,9 +4696,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d7f</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4814,9 +4814,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028170</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4831,9 +4831,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d81</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -4949,9 +4949,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028172</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -4966,9 +4966,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d83</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -5084,9 +5084,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028174</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -5101,9 +5101,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d85</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -5219,9 +5219,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db00028176</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1285245</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1285245</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -5236,9 +5236,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=8587344</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=8587344</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700005d87</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -6783,6 +6783,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -7660,6 +7661,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -7685,7 +7687,7 @@
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=7851469193</uri>
+            <uri>rbxassetid://7851469193</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

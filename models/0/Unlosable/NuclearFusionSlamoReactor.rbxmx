@@ -2195,6 +2195,7 @@
           <Properties>
             <string name="Name">Slamo</string>
             <BinaryString name="AttributesSerialize"></BinaryString>
+            <bool name="AutoLocalize">true</bool>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <Color3 name="Color3">
               <R>1</R>
@@ -2220,7 +2221,7 @@
             <int64 name="SourceAssetId">5422558390</int64>
             <BinaryString name="Tags"></BinaryString>
             <Content name="TextureContent">
-              <uri>http://www.roblox.com/asset/?id=5422558369</uri>
+              <uri>rbxassetid://5422558369</uri>
             </Content>
             <ContentId name="TexturePack">
               <null>
@@ -5954,6 +5955,7 @@
         <Properties>
           <string name="Name">Slamo</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>0</R>
@@ -5979,7 +5981,7 @@
           <int64 name="SourceAssetId">5422558390</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=5422558369</uri>
+            <uri>rbxassetid://5422558369</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6104,6 +6106,7 @@
         <Properties>
           <string name="Name">Slamo</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>0</R>
@@ -6129,7 +6132,7 @@
           <int64 name="SourceAssetId">5422558390</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=5422558369</uri>
+            <uri>rbxassetid://5422558369</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -6254,6 +6257,7 @@
         <Properties>
           <string name="Name">Slamo</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>0</R>
@@ -6279,7 +6283,7 @@
           <int64 name="SourceAssetId">5422558390</int64>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=5422558369</uri>
+            <uri>rbxassetid://5422558369</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>

@@ -222,6 +222,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006785</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.022900617</X>
@@ -364,6 +365,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006786</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.0000039339066</X>
@@ -506,6 +508,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006787</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.14289457</X>
@@ -648,6 +651,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006788</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.001106536</X>
@@ -790,6 +794,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006789</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.00008675968</X>
@@ -932,6 +937,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000678a</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.0017011814</X>
@@ -1074,6 +1080,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000678b</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.0016446474</X>
@@ -1216,6 +1223,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000678c</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.02251132</X>
@@ -1358,6 +1366,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000678d</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.0000039339066</X>
@@ -1500,6 +1509,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000678e</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.01858866</X>
@@ -1642,6 +1652,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000678f</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.018587274</X>
@@ -1784,6 +1795,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006790</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.018586017</X>
@@ -1926,6 +1938,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006791</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.000109307686</X>
@@ -2068,6 +2081,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006792</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.000008215127</X>
@@ -2210,6 +2224,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006793</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.0016446474</X>
@@ -2352,6 +2367,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006794</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.00000083147347</X>
@@ -2494,6 +2510,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006795</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.0000039339066</X>
@@ -2636,6 +2653,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006796</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.000109307686</X>
@@ -2778,6 +2796,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006797</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.0000039339066</X>
@@ -2920,6 +2939,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006798</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.009085565</X>
@@ -3062,6 +3082,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006799</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.01963654</X>
@@ -3204,6 +3225,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000679a</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.0185879</X>
@@ -3346,6 +3368,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000679b</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.022900937</X>
@@ -3488,6 +3511,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000679c</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.0031210433</X>
@@ -3630,6 +3654,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000679d</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.010289217</X>
@@ -3772,6 +3797,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000679e</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.009833022</X>
@@ -3914,6 +3940,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000679f</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.020061411</X>
@@ -4056,6 +4083,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067a0</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.018588278</X>
@@ -4198,6 +4226,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067a1</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.01859081</X>
@@ -4340,6 +4369,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">0</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067a2</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.018585144</X>
@@ -10888,9 +10918,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a558</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -10905,9 +10935,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067e4</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -11023,9 +11053,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a55a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -11040,9 +11070,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067e6</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -11158,9 +11188,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a55c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -11175,9 +11205,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067e8</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -11293,9 +11323,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a55e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -11310,9 +11340,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067ea</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -12943,9 +12973,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a56f</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -12960,9 +12990,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000067fb</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -17926,9 +17956,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a5a1</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -17943,9 +17973,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000682d</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -18162,9 +18192,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a5a4</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -18179,9 +18209,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006830</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -18600,9 +18630,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a5a9</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -18617,9 +18647,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006835</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -18735,9 +18765,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a5ab</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -18752,9 +18782,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006837</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -19072,9 +19102,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a5af</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=22147051</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=22147051</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -19089,9 +19119,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=22147026</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=22147026</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000683b</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -31392,6 +31422,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">646</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068b5</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13450933</X>
@@ -31534,6 +31565,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">646</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068b6</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13456571</X>
@@ -31676,6 +31708,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068b7</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13462059</X>
@@ -31818,6 +31851,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068b8</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13447854</X>
@@ -31960,6 +31994,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068b9</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13430417</X>
@@ -32102,6 +32137,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068ba</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13458161</X>
@@ -32244,6 +32280,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">646</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068bb</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13427341</X>
@@ -32386,6 +32423,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">642</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068bc</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13507926</X>
@@ -32528,6 +32566,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068bd</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13456379</X>
@@ -32670,6 +32709,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">642</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068be</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13435261</X>
@@ -32812,6 +32852,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">642</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068bf</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13439101</X>
@@ -32954,6 +32995,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c0</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.1345085</X>
@@ -33096,6 +33138,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c1</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13507758</X>
@@ -33238,6 +33281,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">650</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c2</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.134328</X>
@@ -33380,6 +33424,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">642</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c3</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13430728</X>
@@ -33522,6 +33567,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">642</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c4</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13446735</X>
@@ -33664,6 +33710,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">644</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c5</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13458356</X>
@@ -33806,6 +33853,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">640</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c6</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13434829</X>
@@ -33948,6 +33996,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">640</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c7</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13423727</X>
@@ -34090,6 +34139,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">650</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068c8</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>-0.13458307</X>
@@ -34275,9 +34325,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a646</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -34292,9 +34342,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068cb</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -34410,9 +34460,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a648</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -34427,9 +34477,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068cd</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -34545,9 +34595,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a64a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -34562,9 +34612,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068cf</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -34680,9 +34730,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a64c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -34697,9 +34747,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068d1</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -34815,9 +34865,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a64e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -34832,9 +34882,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068d3</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -34950,9 +35000,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a650</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -34967,9 +35017,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068d5</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35085,9 +35135,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a652</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35102,9 +35152,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068d7</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35220,9 +35270,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a654</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35237,9 +35287,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068d9</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35355,9 +35405,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a656</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35372,9 +35422,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068db</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35490,9 +35540,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a658</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35507,9 +35557,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068dd</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35625,9 +35675,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a65a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35642,9 +35692,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068df</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35760,9 +35810,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a65c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35777,9 +35827,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068e1</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -35895,9 +35945,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a65e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -35912,9 +35962,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068e3</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36030,9 +36080,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a660</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36047,9 +36097,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068e5</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36165,9 +36215,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a662</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36182,9 +36232,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068e7</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36300,9 +36350,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a664</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36317,9 +36367,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068e9</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36435,9 +36485,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a666</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36452,9 +36502,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068eb</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36570,9 +36620,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a668</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36587,9 +36637,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068ed</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36705,9 +36755,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a66a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36722,9 +36772,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068ef</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36840,9 +36890,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a66c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36857,9 +36907,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068f1</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -36975,9 +37025,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a66e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -36992,9 +37042,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068f3</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37110,9 +37160,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a670</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37127,9 +37177,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068f5</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37245,9 +37295,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a672</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37262,9 +37312,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068f7</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37380,9 +37430,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a674</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37397,9 +37447,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068f9</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37515,9 +37565,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a676</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37532,9 +37582,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068fb</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37650,9 +37700,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a678</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37667,9 +37717,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068fd</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37785,9 +37835,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a67a</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37802,9 +37852,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb37000068ff</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -37920,9 +37970,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a67c</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -37937,9 +37987,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006901</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -38055,9 +38105,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a67e</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -38072,9 +38122,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006903</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -38190,9 +38240,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">3cc8b6456530a63706edc4b90000a6c3</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -38207,9 +38257,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006905</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -38325,9 +38375,9 @@
             <BinaryString name="AttributesSerialize"></BinaryString>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <UniqueId name="HistoryId">32767ca95bea1581085c00db0002a682</UniqueId>
-            <ContentId name="MeshId">
-              <url>http://www.roblox.com/asset/?id=1290033</url>
-            </ContentId>
+            <Content name="MeshContent">
+              <uri>http://www.roblox.com/asset/?id=1290033</uri>
+            </Content>
             <token name="MeshType">5</token>
             <Vector3 name="Offset">
               <X>0</X>
@@ -38342,9 +38392,9 @@
             </Vector3>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TextureId">
-              <url>http://www.roblox.com/asset/?id=106054680</url>
-            </ContentId>
+            <Content name="TextureContent">
+              <uri>http://www.roblox.com/asset/?id=106054680</uri>
+            </Content>
             <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006907</UniqueId>
             <Vector3 name="VertexColor">
               <X>1</X>
@@ -38525,6 +38575,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006909</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041146703</X>
@@ -38667,6 +38718,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000690a</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041250173</X>
@@ -38809,6 +38861,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000690b</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041198857</X>
@@ -38951,6 +39004,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000690c</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04120891</X>
@@ -39093,6 +39147,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000690d</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04130317</X>
@@ -39235,6 +39290,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000690e</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04130959</X>
@@ -39377,6 +39433,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000690f</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04126504</X>
@@ -39519,6 +39576,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006910</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041233346</X>
@@ -39661,6 +39719,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006911</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041310016</X>
@@ -39803,6 +39862,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006912</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04124983</X>
@@ -39945,6 +40005,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006913</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04131377</X>
@@ -40087,6 +40148,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006914</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.0412499</X>
@@ -40229,6 +40291,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006915</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04114605</X>
@@ -40371,6 +40434,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006916</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04126679</X>
@@ -40513,6 +40577,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006917</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041306086</X>
@@ -40655,6 +40720,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006918</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.040819988</X>
@@ -40797,6 +40863,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006919</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.040847503</X>
@@ -40939,6 +41006,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">124</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000691a</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041247163</X>
@@ -41135,6 +41203,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000691c</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041181076</X>
@@ -41277,6 +41346,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000691d</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04125977</X>
@@ -41419,6 +41489,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000691e</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04124847</X>
@@ -41561,6 +41632,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000691f</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041310754</X>
@@ -41703,6 +41775,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006920</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041157924</X>
@@ -41845,6 +41918,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006921</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04124487</X>
@@ -41987,6 +42061,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006922</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04120134</X>
@@ -42129,6 +42204,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006923</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04132792</X>
@@ -42271,6 +42347,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006924</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041262668</X>
@@ -42413,6 +42490,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006925</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041230228</X>
@@ -42555,6 +42633,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006926</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041301582</X>
@@ -42697,6 +42776,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006927</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04130167</X>
@@ -42839,6 +42919,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006928</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04128975</X>
@@ -42981,6 +43062,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006929</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.04120117</X>
@@ -43123,6 +43205,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000692a</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041331742</X>
@@ -43265,6 +43348,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000692b</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041328266</X>
@@ -43407,6 +43491,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">118</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000692c</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.042167537</X>
@@ -43549,6 +43634,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">122</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000692d</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041266225</X>
@@ -43691,6 +43777,7 @@
           <token name="TopSurface">0</token>
           <token name="TopSurfaceInput">0</token>
           <float name="Transparency">0</float>
+          <int name="TriangleCount">120</int>
           <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb370000692e</UniqueId>
           <Vector3 name="UnscaledCofm">
             <X>0.041308876</X>
@@ -43949,6 +44036,7 @@
         <Properties>
           <string name="Name">Decal</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -44227,6 +44315,7 @@
         <Properties>
           <string name="Name">Texture</string>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="AutoLocalize">true</bool>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <Color3 name="Color3">
             <R>1</R>
@@ -44256,7 +44345,7 @@
           <float name="StudsPerTileV">2.25</float>
           <BinaryString name="Tags"></BinaryString>
           <Content name="TextureContent">
-            <uri>http://www.roblox.com/asset/?id=7662792899</uri>
+            <uri>rbxassetid://7662792899</uri>
           </Content>
           <ContentId name="TexturePack">
             <null>
@@ -44394,6 +44483,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">0</float>
+        <int name="TriangleCount">0</int>
         <UniqueId name="UniqueId">35bd9c6f327d77ef0a48fb3700006937</UniqueId>
         <Vector3 name="UnscaledCofm">
           <X>-0.74920726</X>
