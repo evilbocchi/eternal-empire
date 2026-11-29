@@ -1,0 +1,9 @@
+{
+    "className": "ChorusSoundEffect",
+    "properties": {
+        "Depth": 0.45,
+        "Mix": 0.65,
+        "Rate": 1.5,
+        "Priority": 3
+    }
+}

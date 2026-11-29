@@ -1,0 +1,9 @@
+{
+    "className": "TremoloSoundEffect",
+    "properties": {
+        "Depth": 0.6,
+        "Duty": 1,
+        "Frequency": 14,
+        "Priority": 3
+    }
+}

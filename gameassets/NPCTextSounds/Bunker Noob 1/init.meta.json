@@ -1,0 +1,10 @@
+{
+    "className": "Sound",
+    "properties": {
+        "AudioContent": "rbxassetid://5416525817",
+        "PlaybackSpeed": 1.15,
+        "AcousticSimulationEnabled": {
+            "Bool": true
+        }
+    }
+}

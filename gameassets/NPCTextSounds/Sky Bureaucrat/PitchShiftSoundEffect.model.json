@@ -1,0 +1,7 @@
+{
+    "className": "PitchShiftSoundEffect",
+    "properties": {
+        "Octave": 0.85,
+        "Priority": 5
+    }
+}

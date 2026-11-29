@@ -1,0 +1,9 @@
+{
+    "className": "EqualizerSoundEffect",
+    "properties": {
+        "LowGain": 4,
+        "MidGain": -3,
+        "HighGain": -12,
+        "Priority": 2
+    }
+}

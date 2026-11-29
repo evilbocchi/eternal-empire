@@ -1,0 +1,9 @@
+{
+    "className": "FlangeSoundEffect",
+    "properties": {
+        "Depth": 0.45,
+        "Mix": 0.85,
+        "Rate": 5,
+        "Priority": 3
+    }
+}

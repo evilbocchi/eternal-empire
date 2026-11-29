@@ -1,0 +1,7 @@
+{
+    "className": "DistortionSoundEffect",
+    "properties": {
+        "Level": 0.15,
+        "Priority": 4
+    }
+}
