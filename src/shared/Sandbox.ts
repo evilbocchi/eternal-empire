@@ -6,6 +6,8 @@ import BuildBounds from "shared/placement/BuildBounds";
  * including toggling sandbox mode, creating baseplate bounds, and synthesizing workspace objects.
  */
 export default class Sandbox {
+    private static readonly SYNTHESISED_FOLDERS = ["ItemModels"];
+
     private static readonly sandboxValue = (() => {
         const value = Workspace.FindFirstChild("SANDBOX") as BoolValue | undefined;
         if (value?.Value === true) {
@@ -43,9 +45,17 @@ export default class Sandbox {
         if (!this.getEnabled()) {
             return false;
         }
-        const workspaceModels = Workspace.FindFirstChild("ItemModels");
-        if (workspaceModels !== undefined) {
-            workspaceModels.Parent = ReplicatedStorage;
+        for (const name of this.SYNTHESISED_FOLDERS) {
+            const source = Workspace.FindFirstChild(name);
+            if (source === undefined) continue;
+
+            for (const child of ReplicatedStorage.GetChildren()) {
+                if (child.Name === name) {
+                    warn(`Removing stale ReplicatedStorage.${name} before sandbox synthesis`);
+                    child.Destroy();
+                }
+            }
+            source.Parent = ReplicatedStorage;
         }
         return true;
     }
