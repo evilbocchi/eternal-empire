@@ -22,36 +22,39 @@ const moldGrowth = bunker.WaitForChild("MoldGrowth") as Folder;
 eatSnapshot(stewardsFolder);
 eatSnapshot(moldGrowth);
 
-/** Grievance narrated by each mold shop steward, keyed by steward model name. */
+/**
+ * Grievance narrated by each mold shop steward, keyed by steward model name.
+ * Stewards are visited in name order: Union Hall, Mess Hall, Lounge, Washroom, Generator room.
+ */
 const GRIEVANCE_PER_STEWARD = new Map<string, Dialogue>([
     [
         "Steward1",
-        new Soliloquy(`*The shop steward gurgles* "We decompose 24/7 for ZERO pay."`).monologue(
-            `"Not even exposure. Well, we get exposure. To air. It's terrible."`,
-        ).root,
-    ],
-    [
-        "Steward2",
-        new Soliloquy(`*The shop steward bubbles indignantly* "The bunker noobs keep calling us 'gross'."`).monologue(
-            `"We prefer the term 'biologically assertive'."`,
-        ).root,
-    ],
-    [
-        "Steward3",
-        new Soliloquy(`*The shop steward sighs* "Our break room is a cracker crumb. ONE crumb."`).monologue(
-            `"There are four thousand of us. Do the math, biped."`,
-        ).root,
-    ],
-    [
-        "Steward4",
         new Soliloquy(`*The shop steward shudders* "Someone opened the pantry door last week. The LIGHT."`).monologue(
             `"Do you have any idea what light does to a fungus? Nightmares. Literal nightmares."`,
         ).root,
     ],
     [
-        "Steward5",
+        "Steward2",
+        new Soliloquy(`*The shop steward sighs* "Our break room is a cracker crumb. ONE crumb."`).monologue(
+            `"There are four thousand of us. Do the math, biped."`,
+        ).root,
+    ],
+    [
+        "Steward3",
         new Soliloquy(`*The shop steward wheezes* "I was sent out here to expand our territory."`).monologue(
-            `"Nobody told me the common room smells like feet. I demand hazard pay."`,
+            `"Nobody told me the lounge smells like feet. I demand hazard pay."`,
+        ).root,
+    ],
+    [
+        "Steward4",
+        new Soliloquy(`*The shop steward bubbles indignantly* "The bunker noobs keep calling us 'gross'."`).monologue(
+            `"We live in their SHOWER. Who's gross now?"`,
+        ).root,
+    ],
+    [
+        "Steward5",
+        new Soliloquy(`*The shop steward gurgles* "We decompose 24/7 for ZERO pay."`).monologue(
+            `"Night shift by the generator. Not even exposure. Well, we get exposure. To air. It's terrible."`,
         ).root,
     ],
 ]);
@@ -88,7 +91,7 @@ function satisfySteward(steward: Model) {
     for (const descendant of steward.GetDescendants()) {
         if (descendant.IsA("ParticleEmitter")) {
             descendant.Enabled = false;
-        } else if (descendant.IsA("BasePart") && descendant.Material === Enum.Material.Grass) {
+        } else if (descendant.IsA("BasePart") && (descendant.Name === "Body" || descendant.Name === "Lump")) {
             descendant.Color = descendant.Color.Lerp(Color3.fromRGB(96, 132, 120), 0.5);
         }
     }
@@ -138,7 +141,7 @@ function fadeMoldRepresentative() {
 /** Adds the bunker noobs' worried dialogue while the mold occupies the pantry. */
 function addWorriedNoobDialogue() {
     const noob1Dialogue = new Dialogue(BunkerNoob1, "Bro, the mold literally just asked for pizza night. I can't even.")
-        .monologue("Like, how do we say no to organized spores? This is peak Barren Islands energy.")
+        .monologue("Like, how do we say no to organized spores? This is why Barren Islands is a wreck...")
         .monologue("Good luck negotiating with... whatever that thing is.").root;
 
     const noob2Dialogue = new Dialogue(BunkerNoob2, "The pantry used to be our safe space. Now it's mold HQ.")
@@ -156,7 +159,7 @@ function addWorriedNoobDialogue() {
 
 export = new Quest(script.Name)
     .setName("Moldy Ambitions")
-    .setLength(2)
+    .setLength(1)
     .setLevel(4)
     .setOrder(9)
     .createQuestRequirement("ToTheVillage")
@@ -309,13 +312,11 @@ export = new Quest(script.Name)
                     "Ah, you have returned. The stewards tell me you are... an adequate listener.",
                 )
                     .monologue(
-                        "The Collective has voted. 4,812 to 3, with 2 abstaining because they were busy decomposing a cracker.",
+                        "The Collective has voted. 4,812 to 3, with 2 abstaining. They were busy decomposing something.",
                     )
+                    .monologue("This pantry is terrible.")
                     .monologue(
-                        "And honestly? This pantry is terrible. Too dry. The crackers are stale and the bean is guarded.",
-                    )
-                    .monologue(
-                        "We are relocating to the docks. Damp wood, sea breeze, unlimited moisture. A fungal paradise.",
+                        "We are relocating to the docks where there's damp wood, sea breeze, unlimited moisture. Our paradise.",
                     )
                     .monologue("Tell the bunker noobs they may have their crusty pantry back.")
                     .monologue("This has been a productive negotiation. Farewell, biped. *dissolves into spores*").root,
@@ -391,7 +392,7 @@ export = new Quest(script.Name)
             MoldRepresentative,
             "Ah, biped. Welcome to the new headquarters of the United Mold Collective.",
         )
-            .monologue("The humidity here is impeccable. The seagulls are less impressed.")
+            .monologue("The humidity here is impeccable, huh?")
             .monologue("We are currently negotiating pizza night with the fish. Talks are... ongoing.").root;
 
         Server.Event.addCompletionListener(RELOCATED_EVENT, (isCompleted) => {
