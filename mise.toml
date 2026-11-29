@@ -1,0 +1,8 @@
+[tools]
+"github:rojo-rbx/rojo" = "7.7.1"
+"github:lune-org/lune" = "0.11.1"
+bun = "latest"
+lefthook = "latest"
+
+[hooks]
+postinstall = ["bun install --frozen-lockfile", "lefthook install"]

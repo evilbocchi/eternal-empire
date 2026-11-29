@@ -2,16 +2,6 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "bun: install",
-            "type": "shell",
-            "command": "bun install",
-            "problemMatcher": [],
-            "presentation": {
-                "reveal": "never",
-                "close": true
-            }
-        },
-        {
             "label": "bun: dev",
             "dependsOn": "bun: install",
             "dependsOrder": "sequence",
