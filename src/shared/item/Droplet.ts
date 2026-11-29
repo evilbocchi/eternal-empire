@@ -869,7 +869,9 @@ export default class Droplet {
                 if (destroyed === true) return;
                 if (prev !== undefined && (spawned as BasePart).Position.sub(prev).Magnitude < 0.5) {
                     Debris.AddItem(spawned, 1);
-                    TweenService.Create(spawned as BasePart, new TweenInfo(0.5), { Transparency: 1 }).Play();
+                    TweenService.Create(spawned as BasePart, new TweenInfo(0.5), {
+                        Transparency: 1,
+                    }).Play();
                     return;
                 }
                 prev = (spawned as BasePart).Position;

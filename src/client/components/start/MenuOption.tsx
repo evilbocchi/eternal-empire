@@ -67,7 +67,9 @@ export function BaseMenuOption({
 
                     const stroke = label.FindFirstChild("UIStroke") as UIStroke;
                     if (stroke) {
-                        TweenService.Create(stroke, new TweenInfo(fast ? 1 : 1.4), { Transparency: 0 }).Play();
+                        TweenService.Create(stroke, new TweenInfo(fast ? 1 : 1.4), {
+                            Transparency: 0,
+                        }).Play();
                     }
                 }
             });
