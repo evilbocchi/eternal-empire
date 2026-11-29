@@ -24,7 +24,6 @@
 
 import { OnInit, Service } from "@flamework/core";
 import { Players, TextChatService } from "@rbxts/services";
-import APIExposeService from "server/services/APIExposeService";
 import ChatHookService from "server/services/permissions/ChatHookService";
 import PermissionService from "server/services/permissions/PermissionService";
 import Command from "shared/commands/Command";

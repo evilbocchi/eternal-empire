@@ -42,7 +42,7 @@ const VIEWPORT_WORLD_POSITION = new CFrame(0, -500, 0);
 namespace ItemViewport {
     let enabled = true;
     export const runningViewports = new Array<RunningViewport>();
-    export const relsPerItem = new Map<string, [Vector3, number]>();
+    const framingPerItem = new Map<string, [Vector3, number]>();
 
     export function disable() {
         enabled = false;
@@ -51,7 +51,7 @@ namespace ItemViewport {
     /**
      * Clears all running viewports.
      * Used for cleanup during tests and story reloads.
-     * Note: relsPerItem cache is preserved as it contains static computed values.
+     * Keeps the cached framing for item models.
      */
     export function cleanup() {
         RunService.UnbindFromRenderStep(KEY);
@@ -59,23 +59,6 @@ namespace ItemViewport {
             rv.cleanup();
         }
         runningViewports.clear();
-    }
-
-    // Precompute model bounding info for each item
-    for (const [id, model] of ITEM_MODELS) {
-        let cframe: CFrame;
-        let size: Vector3;
-        const hitbox = model.PrimaryPart;
-        if (hitbox !== undefined && hitbox.HasTag("Bounding")) {
-            cframe = hitbox.CFrame;
-            size = hitbox.Size;
-        } else {
-            [cframe, size] = model.GetBoundingBox();
-        }
-        relsPerItem.set(id, [
-            cframe.Position.sub(model.GetPivot().Position),
-            math.max(size.X, size.Y, size.Z) * 0.8 + 1,
-        ]);
     }
 
     // Animate all running item slot viewports each frame
@@ -110,17 +93,36 @@ namespace ItemViewport {
 
         viewportFrame.ClearAllChildren();
 
-        const m = ITEM_MODELS.get(itemId);
-        if (m === undefined) return;
+        const sourceModel = ITEM_MODELS.get(itemId);
+        if (sourceModel === undefined) return;
+
+        // Calculate framing only for items that are shown in a viewport.
+        let framing = framingPerItem.get(itemId);
+        if (framing === undefined) {
+            const hitbox = sourceModel.PrimaryPart;
+            let bounds: CFrame;
+            let size: Vector3;
+            if (hitbox !== undefined && hitbox.HasTag("Bounding")) {
+                bounds = hitbox.CFrame;
+                size = hitbox.Size;
+            } else {
+                [bounds, size] = sourceModel.GetBoundingBox();
+            }
+            framing = [
+                bounds.Position.sub(sourceModel.GetPivot().Position),
+                math.max(size.X, size.Y, size.Z) * 0.8 + 1,
+            ];
+            framingPerItem.set(itemId, framing);
+        }
+        const [adjust, rel] = framing;
 
         const camera = new Camera();
         camera.CameraType = Enum.CameraType.Scriptable;
         viewportFrame.CurrentCamera = camera;
 
-        const model = m.Clone();
+        const model = sourceModel.Clone();
         const cframe = VIEWPORT_WORLD_POSITION;
         model.TranslateBy(cframe.Position.sub(model.GetPivot().Position));
-        const [adjust, rel] = relsPerItem.get(itemId)!;
         const pos = cframe.add(adjust);
         let currentAngle = 220;
         const parent = viewportFrame.Parent as GuiObject;

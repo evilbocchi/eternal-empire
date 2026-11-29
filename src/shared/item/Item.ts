@@ -42,7 +42,7 @@ declare global {
         placedItem?: PlacedItem;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     type Constructor<T> = new (...args: any[]) => T;
 }
 

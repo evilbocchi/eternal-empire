@@ -5,7 +5,7 @@
 import React, { memo, useEffect } from "@rbxts/react";
 import { OnoeNum } from "@rbxts/serikanum";
 import { RunService } from "@rbxts/services";
-import { LeaderboardEntry } from "client/components/world/leaderboard/Leaderboard";
+import type { LeaderboardEntry } from "client/components/world/leaderboard/Leaderboard";
 import { RobotoMono } from "shared/asset/GameFonts";
 
 const DEFAULT_BACKGROUND = Color3.fromRGB(255, 255, 255);
