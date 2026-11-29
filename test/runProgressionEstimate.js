@@ -73,6 +73,12 @@ function writeReport(report) {
         report.topLongest.map((entry) => [entry.rank, entry.itemName, entry.timeLabel, entry.timeSeconds]),
     );
     writeCsv("profiling", ["metric", "value"], Object.entries(report.profiling));
+    const unobtainedColumns = ["itemId", "itemName", "difficulty", "reason"];
+    writeCsv(
+        "unobtained",
+        unobtainedColumns,
+        report.unobtained.map((entry) => unobtainedColumns.map((key) => entry[key])),
+    );
 }
 
 const logs = [];
@@ -84,7 +90,9 @@ try {
     writeReport(report);
     meta.generatedAt = report.generatedAt;
     meta.runDurationSeconds = report.runDurationSeconds;
-    console.log(`Estimated ${report.summary.totalItems} item acquisitions. Dashboard: ${outputPrefix}.html`);
+    console.log(
+        `Estimated ${report.summary.totalItems} item acquisitions (${report.summary.unobtainedItems} items never obtained). Dashboard: ${outputPrefix}.html`,
+    );
 } catch (error) {
     meta.status = "error";
     meta.detail = error?.message ?? String(error);
@@ -92,7 +100,7 @@ try {
     console.error(error);
     process.exitCode = 1;
     // Don't display stale or partial data alongside a failed run.
-    for (const name of ["summary", "limiting", "progression", "top_longest", "profiling"]) {
+    for (const name of ["summary", "limiting", "progression", "top_longest", "profiling", "unobtained"]) {
         fs.rmSync(`${outputPrefix}_${name}.csv`, { force: true });
     }
 }

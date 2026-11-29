@@ -106,7 +106,9 @@ export default class Operative extends ItemTrait implements IOperative {
         const pow = this.pow?.get(currency) ?? ONE;
         const mul = this.mul?.get(currency) ?? ONE;
         const add = this.add?.get(currency) ?? ZERO;
-        return pow.lessThan(otherPow) || mul.lessThan(otherMul) || add.lessThan(otherAdd);
+        if (!pow.equals(otherPow)) return pow.lessThan(otherPow);
+        if (!mul.equals(otherMul)) return mul.lessThan(otherMul);
+        return add.lessThan(otherAdd);
     }
 
     /**

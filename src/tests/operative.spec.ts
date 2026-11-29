@@ -151,6 +151,18 @@ describe("lessThan", () => {
         expect(operative.lessThan(other, "Funds")).toBe(true);
     });
 
+    it("does not let a weaker lower-priority term override a stronger higher-priority term", () => {
+        const operative = createOperative()
+            .setPow(new CurrencyBundle().set("Funds", 3))
+            .setMul(new CurrencyBundle().set("Funds", 1));
+        const other: IOperative = {
+            pow: new CurrencyBundle().set("Funds", 2),
+            mul: new CurrencyBundle().set("Funds", 100),
+        };
+
+        expect(operative.lessThan(other, "Funds")).toBe(false);
+    });
+
     it("returns false when no terms are strictly smaller", () => {
         const operative = createOperative().setAdd(new CurrencyBundle().set("Funds", 5));
         const other: IOperative = { add: new CurrencyBundle().set("Funds", 3) };

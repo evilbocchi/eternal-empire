@@ -33,7 +33,6 @@ import Furnace from "shared/item/traits/Furnace";
 import { IOperative } from "shared/item/traits/Operative";
 import Charger from "shared/item/traits/generator/Charger";
 import Generator from "shared/item/traits/generator/Generator";
-import VoidSkyUpgrader from "shared/items/0/happylike/VoidSkyUpgrader";
 import Items from "shared/items/Items";
 import AwesomeManumaticPurifier from "shared/items/negative/felixthea/AwesomeManumaticPurifier";
 
@@ -103,6 +102,41 @@ type ProfilingReport = ProfilingStats & {
     totalExecutionTime: number;
 };
 
+type PurchaseCandidate = {
+    item: Item;
+    price: CurrencyBundle;
+    timeToObtain: OnoeNum;
+    limitingCurrency?: Currency;
+};
+
+type UnobtainedItemEntry = {
+    itemId: string;
+    itemName: string;
+    difficulty: string;
+    reason: string;
+};
+
+/** Seconds of revenue the simulated player is assumed to hold when evaluating balance-dependent formulas. */
+const BALANCE_WINDOW_SECONDS = 500;
+
+/** Items that would take longer than this to afford are treated as unobtainable. */
+const MAX_TIME_TO_OBTAIN_SECONDS = 1e6;
+
+/**
+ * An item that neither raises revenue nor unlocks other items is only bought ahead of the next useful item
+ * when it costs at most this fraction of that item's time. Otherwise it is deferred until revenue makes it cheap.
+ */
+const DEFER_RATIO = 0.05;
+
+/** Non-useful items at or below this many seconds are always bought immediately. */
+const DEFER_FLOOR_SECONDS = 1;
+
+/** Relative revenue gain below which an item is not considered to increase revenue. */
+const REVENUE_GAIN_EPSILON = 1e-6;
+
+/** The game allows at most this many limited chargers to boost a single generator. */
+const CHARGER_LIMIT = 2;
+
 const stripOperativeToOneCurrency = (operative: IOperative, currency: Currency) => {
     const newOperative = {} as IOperative;
     const addValue = operative.add?.get(currency);
@@ -134,6 +168,12 @@ export default class ProgressionEstimationService {
 
     readonly inventory: Map<string, number>;
     readonly bought: Map<string, number>;
+
+    /** IDs of items that act as shops for at least one other item. */
+    private readonly shopIds = new Set<string>();
+
+    /** For each item ID, the items that require it as a crafting ingredient and the amount they require. */
+    private readonly dependentsPerItem = new Map<string, Array<[Item, number]>>();
 
     private profilingStats: ProfilingStats = {
         calculateRevenueTime: 0,
@@ -239,79 +279,185 @@ export default class ProgressionEstimationService {
     }
 
     /**
-     * Finds the next obtainable item and time to obtain it, given inventory and revenue.
-     * @param revenue Current revenue bundle.
+     * Gets the price of the next iteration of an item, or undefined if no further iterations can be bought.
+     *
+     * @param item The item to check.
      */
-    getNextItem(revenue: CurrencyBundle): ItemProgressionStats {
-        const startTime = os.clock();
-        const inventory = this.inventory;
-        const bought = this.bought;
+    getNextPrice(item: Item) {
+        const nextIteration = (this.bought.get(item.id) ?? 0) + 1;
+        const price = item.pricePerIteration.get(nextIteration);
+        if (price !== undefined) return price;
+        // Items with a default price can only be bought once; otherwise they would be bought forever.
+        return nextIteration === 1 ? item.defaultPrice : undefined;
+    }
 
-        let nextItem: Item | undefined;
-        let timeToObtain: OnoeNum | undefined;
-        let limitingCurrency: Currency | undefined;
-        let nextPrice: CurrencyBundle | undefined;
-        revenue = this.calculateRevenue(revenue.mulConstant(500), this.inventory);
-
-        // find time to obtain other items
-        for (const [itemId, item] of Items.itemsPerId) {
-            // check if item is already at the maximum amount
-            const currentAmount = bought.get(itemId) ?? 0;
-            const nextIteration = currentAmount === undefined ? 1 : currentAmount + 1;
-            let price = item.pricePerIteration.get(nextIteration);
-            if (price === undefined) {
-                if (nextIteration > 1 && item.defaultPrice !== undefined)
-                    // prevent infinite loop
-                    continue;
-                price = item.defaultPrice;
-                if (price === undefined) continue;
-            }
-
-            // check if required items is in items
-            let canObtain = true;
-            for (const [requiredItemId, requiredAmount] of item.requiredItems) {
-                const requiredItem = Items.getItem(requiredItemId);
-                if (requiredItem === undefined) continue;
-                if (!inventory.has(requiredItemId) || inventory.get(requiredItemId)! < requiredAmount) {
-                    canObtain = false;
-                    break;
-                }
-            }
-            if (!canObtain) continue;
-
-            // check if shop is unlocked
-            let hasAnyShopUnlocked = false;
-            for (const shop of item.shopsSoldIn) {
-                if (shop.pricePerIteration.isEmpty()) {
-                    hasAnyShopUnlocked = true;
-                    break;
-                }
-
-                const shopAmount = inventory.get(shop.id) ?? 0;
-                if (shopAmount > 0) {
-                    hasAnyShopUnlocked = true;
-                    break;
-                }
-            }
-            if (!hasAnyShopUnlocked) continue;
-
-            const [t, limiting] = this.getTimeToReachPrice(revenue, price);
-            if (t === undefined || t.moreThan(1e6)) continue;
-            limitingCurrency = limiting;
-            if (timeToObtain === undefined || t.lessThan(timeToObtain)) {
-                timeToObtain = t;
-                nextItem = item;
-                nextPrice = price;
+    /**
+     * Explains why an item cannot be bought with the current inventory, or returns undefined if it can be bought.
+     *
+     * @param item The item to check.
+     */
+    getLockReason(item: Item): string | undefined {
+        for (const [requiredItemId, requiredAmount] of item.requiredItems) {
+            const requiredItem = Items.getItem(requiredItemId);
+            if (requiredItem === undefined) continue;
+            if ((this.inventory.get(requiredItemId) ?? 0) < requiredAmount) {
+                return `Requires ${requiredAmount}x ${requiredItem.name}`;
             }
         }
+
+        if (item.shopsSoldIn.isEmpty()) return "Not sold in any shop";
+        const shopNames = new Array<string>();
+        for (const shop of item.shopsSoldIn) {
+            if (shop.pricePerIteration.isEmpty() || (this.inventory.get(shop.id) ?? 0) > 0) return undefined;
+            shopNames.push(shop.name);
+        }
+        return `Shop not owned (${shopNames.join(", ")})`;
+    }
+
+    /**
+     * Lists every item that can currently be bought within {@link MAX_TIME_TO_OBTAIN_SECONDS}, sorted by time to obtain.
+     *
+     * @param revenue Current revenue per second.
+     */
+    getPurchaseCandidates(revenue: CurrencyBundle) {
+        const candidates = new Array<PurchaseCandidate>();
+        for (const [, item] of Items.itemsPerId) {
+            const price = this.getNextPrice(item);
+            if (price === undefined || this.getLockReason(item) !== undefined) continue;
+
+            const [timeToObtain, limitingCurrency] = this.getTimeToReachPrice(revenue, price);
+            if (timeToObtain === undefined || timeToObtain.moreThan(MAX_TIME_TO_OBTAIN_SECONDS)) continue;
+            candidates.push({ item, price, timeToObtain, limitingCurrency });
+        }
+        candidates.sort((a, b) => a.timeToObtain.lessThan(b.timeToObtain));
+        return candidates;
+    }
+
+    /**
+     * Returns a copy of an inventory after buying an item, consuming its crafting ingredients.
+     *
+     * @param inventory The inventory to copy.
+     * @param item The item being bought.
+     */
+    private getInventoryAfterPurchase(inventory: Map<string, number>, item: Item) {
+        const result = new Map<string, number>();
+        for (const [itemId, amount] of inventory) {
+            result.set(itemId, amount);
+        }
+        ProgressionEstimationService.applyPurchase(result, item);
+        return result;
+    }
+
+    /**
+     * Adds an item to an inventory and removes its crafting ingredients.
+     *
+     * @param inventory The inventory to modify.
+     * @param item The item being bought.
+     */
+    private static applyPurchase(inventory: Map<string, number>, item: Item) {
+        inventory.set(item.id, (inventory.get(item.id) ?? 0) + 1);
+        for (const [requiredItemId, amount] of item.requiredItems) {
+            if (Items.getItem(requiredItemId) === undefined) continue;
+            const remaining = (inventory.get(requiredItemId) ?? 0) - amount;
+            if (remaining > 0) {
+                inventory.set(requiredItemId, remaining);
+            } else {
+                inventory.delete(requiredItemId);
+            }
+        }
+    }
+
+    /**
+     * Whether owning one more of an item is needed to unlock another item, either as a shop or a crafting ingredient.
+     *
+     * @param item The item to check.
+     */
+    private unlocksProgress(item: Item) {
+        const owned = this.inventory.get(item.id) ?? 0;
+        if (owned === 0 && this.shopIds.has(item.id)) return true;
+
+        const dependents = this.dependentsPerItem.get(item.id);
+        if (dependents === undefined) return false;
+        for (const [dependent, requiredAmount] of dependents) {
+            if (owned < requiredAmount && this.getNextPrice(dependent) !== undefined) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether buying an item would make progress, either by unlocking other items or by increasing revenue.
+     *
+     * @param item The item to check.
+     * @param balance The balance to emulate for revenue calculations.
+     * @param revenue Revenue with the current inventory at that balance.
+     */
+    private isUsefulPurchase(item: Item, balance: CurrencyBundle, revenue: CurrencyBundle) {
+        if (this.unlocksProgress(item)) return true;
+
+        // Hypothetical upgrade boards buy named upgrades while calculating revenue, so restore them afterwards.
+        const upgrades = this.namedUpgradeService.upgrades;
+        const upgradesBefore = new Array<[string, number]>();
+        for (const entry of upgrades) {
+            upgradesBefore.push(entry);
+        }
+        const newRevenue = this.calculateRevenue(balance, this.getInventoryAfterPurchase(this.inventory, item));
+        upgrades.clear();
+        for (const [upgradeId, amount] of upgradesBefore) {
+            upgrades.set(upgradeId, amount);
+        }
+
+        for (const [currency, amount] of newRevenue.amountPerCurrency) {
+            const previous = revenue.get(currency);
+            if (previous === undefined || previous.lessEquals(0)) {
+                if (amount.moreThan(0)) return true;
+                continue;
+            }
+            if (amount.moreThan(previous.mul(1 + REVENUE_GAIN_EPSILON))) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Chooses which candidate to buy next. The cheapest item that makes progress is preferred; items that make no
+     * progress are deferred unless they are cheap relative to it, since they only get cheaper as revenue grows.
+     *
+     * @param candidates Purchase candidates sorted by time to obtain.
+     * @param balance The balance to emulate for revenue calculations.
+     * @param revenue Revenue with the current inventory at that balance.
+     */
+    private choosePurchase(candidates: PurchaseCandidate[], balance: CurrencyBundle, revenue: CurrencyBundle) {
+        const cheapest = candidates[0];
+        if (cheapest === undefined) return undefined;
+
+        for (const candidate of candidates) {
+            if (!this.isUsefulPurchase(candidate.item, balance, revenue)) continue;
+            if (candidate === cheapest) return candidate;
+
+            const deferLimit = OnoeNum.max(candidate.timeToObtain.mul(DEFER_RATIO), new OnoeNum(DEFER_FLOOR_SECONDS));
+            return cheapest.timeToObtain.lessEquals(deferLimit) ? cheapest : candidate;
+        }
+        return cheapest;
+    }
+
+    /**
+     * Finds the next item to buy and the time to obtain it, given the current inventory.
+     *
+     * @param previousRevenue Revenue from the previous step, used to emulate the player's balance.
+     */
+    getNextItem(previousRevenue: CurrencyBundle): ItemProgressionStats {
+        const startTime = os.clock();
+        const balance = previousRevenue.mulConstant(BALANCE_WINDOW_SECONDS);
+        const revenue = this.calculateRevenue(balance, this.inventory);
+        const chosen = this.choosePurchase(this.getPurchaseCandidates(revenue), balance, revenue);
+
         this.profilingStats.getNextItemTime += os.clock() - startTime;
         this.profilingStats.getNextItemCount++;
         return {
             revenue,
-            priceLabel: nextPrice?.toString() ?? "N/A",
-            item: nextItem,
-            timeToObtain,
-            limitingCurrency,
+            priceLabel: chosen?.price.toString() ?? "N/A",
+            item: chosen?.item,
+            timeToObtain: chosen?.timeToObtain,
+            limitingCurrency: chosen?.limitingCurrency,
         };
     }
 
@@ -335,13 +481,60 @@ export default class ProgressionEstimationService {
     }
 
     /**
-     * Finds the progression path of the game, sorting by shortest to longest time to obtain the next item.
+     * Indexes shops and crafting dependencies so purchases that unlock other items can be recognised.
+     */
+    private indexItemRelationships() {
+        this.shopIds.clear();
+        this.dependentsPerItem.clear();
+        for (const [, item] of Items.itemsPerId) {
+            for (const shop of item.shopsSoldIn) {
+                this.shopIds.add(shop.id);
+            }
+            for (const [requiredItemId, amount] of item.requiredItems) {
+                let dependents = this.dependentsPerItem.get(requiredItemId);
+                if (dependents === undefined) {
+                    dependents = [];
+                    this.dependentsPerItem.set(requiredItemId, dependents);
+                }
+                dependents.push([item, amount]);
+            }
+        }
+    }
+
+    /**
+     * Explains why an item was never bought during the simulation.
      *
-     * @returns An array of item progression statistics.
+     * @param item The item to explain.
+     * @param revenue Revenue at the end of the simulation.
+     */
+    private getUnobtainedReason(item: Item, revenue: CurrencyBundle) {
+        const price = this.getNextPrice(item);
+        if (price === undefined) return "No price";
+
+        const lockReason = this.getLockReason(item);
+        if (lockReason !== undefined) return lockReason;
+
+        const missingIncome = new Array<string>();
+        for (const [currency, amount] of price.amountPerCurrency) {
+            if (amount.lessEquals(0)) continue;
+            const income = revenue.get(currency);
+            if (income === undefined || income.lessEquals(0)) missingIncome.push(currency);
+        }
+        if (!missingIncome.isEmpty()) return `No income for ${missingIncome.join(", ")}`;
+
+        const [timeToObtain] = this.getTimeToReachPrice(revenue, price);
+        return `Takes ${timeToObtain?.toString() ?? "?"}s at final revenue (cutoff ${MAX_TIME_TO_OBTAIN_SECONDS}s)`;
+    }
+
+    /**
+     * Simulates progression from a fresh save, buying the next most sensible item until nothing else is obtainable.
+     *
+     * @returns The purchases in order and the items that were never bought.
      */
     getProgression() {
         this.revenueService.weatherBoostEnabled = false;
         this.dataService.softWipe();
+        this.indexItemRelationships();
         const inventory = this.inventory;
         const bought = this.bought;
 
@@ -356,30 +549,31 @@ export default class ProgressionEstimationService {
         }
 
         let lastRevenue = new CurrencyBundle();
-        let totalTime = new OnoeNum(0);
         const allStats = new Array<ItemProgressionStats>();
-        const progress = () => {
+        while (true) {
             const stats = this.getNextItem(lastRevenue);
-            const item = stats.item;
-            if (item === undefined || stats.timeToObtain === undefined) return allStats;
-            allStats.push(stats);
             lastRevenue = stats.revenue;
+            const item = stats.item;
+            if (item === undefined || stats.timeToObtain === undefined) break;
 
-            const itemId = item.id;
-            inventory.set(itemId, (inventory.get(itemId) ?? 0) + 1);
-            bought.set(itemId, (bought.get(itemId) ?? 0) + 1);
-            for (const [requiredItemId, amount] of item.requiredItems) {
-                const requiredItem = Items.getItem(requiredItemId);
-                if (requiredItem === undefined) continue;
-                inventory.set(requiredItemId, inventory.get(requiredItemId)! - amount);
-            }
-            totalTime = totalTime.add(stats.timeToObtain);
+            allStats.push(stats);
+            ProgressionEstimationService.applyPurchase(inventory, item);
+            bought.set(item.id, (bought.get(item.id) ?? 0) + 1);
+        }
 
-            return progress();
-        };
-        const result = progress();
+        const unobtained = new Array<UnobtainedItemEntry>();
+        for (const [itemId, item] of Items.itemsPerId) {
+            if ((bought.get(itemId) ?? 0) > 0) continue;
+            unobtained.push({
+                itemId,
+                itemName: item.name,
+                difficulty: item.difficulty?.name ?? "Unknown",
+                reason: this.getUnobtainedReason(item, lastRevenue),
+            });
+        }
+
         cleanup();
-        return result;
+        return { progression: allStats, unobtained };
     }
 
     /**
@@ -393,7 +587,11 @@ export default class ProgressionEstimationService {
         this.currencyService.setAll(balance.amountPerCurrency);
 
         const droplets = new Map<Droplet, number>();
-        const upgrades = new Set<UpgradeInfo>();
+        /** Upgrades a droplet can receive without becoming a sky droplet. */
+        const regularUpgrades = new Array<UpgradeInfo>();
+        /** Every upgrade, including sky upgraders that turn the droplet into a sky droplet. */
+        const allUpgrades = new Array<UpgradeInfo>();
+        let hasSkyUpgrader = false;
         const damagePerCurrency = new Map<Currency, number>();
         const furnacePerCurrency = new Map<Currency, Furnace>();
         const cauldronPerCurrency = new Map<Currency, Furnace>();
@@ -403,14 +601,15 @@ export default class ProgressionEstimationService {
         const currencies = new Set<Currency>();
 
         let generatorRevenue = new CurrencyBundle();
-        if (itemsToUse.has(AwesomeManumaticPurifier.id)) {
+        if ((itemsToUse.get(AwesomeManumaticPurifier.id) ?? 0) > 0) {
             // assume the player is clicking the purifier 1 time every second
             generatorRevenue = generatorRevenue.add(new CurrencyBundle().set("Purifier Clicks", 1));
         }
-        let canUpgradeInCauldrons = itemsToUse.has(VoidSkyUpgrader.id);
 
-        const bestChargersPerCurrency = new Map<Currency, Charger[]>();
-        const supplementaryChargers = new Set<Charger>();
+        /** Every placeable copy of a limited charger, per currency. Only the best {@link CHARGER_LIMIT} apply. */
+        const limitedChargersPerCurrency = new Map<Currency, Charger[]>();
+        /** Chargers that ignore the limit and always apply, per currency. */
+        const supplementaryChargersPerCurrency = new Map<Currency, Set<Charger>>();
 
         for (const currency of CURRENCIES) {
             currencies.add(currency);
@@ -420,6 +619,7 @@ export default class ProgressionEstimationService {
         // first check
         const firstLoopStart = os.clock();
         for (const [itemId, amount] of itemsToUse) {
+            if (amount <= 0) continue;
             const item = Items.getItem(itemId);
             if (item === undefined) continue;
 
@@ -451,18 +651,26 @@ export default class ProgressionEstimationService {
 
             if (upgrader !== undefined) {
                 for (let i = 0; i < amount; i++) {
-                    upgrades.add({
+                    const upgrade: UpgradeInfo = {
                         model: Workspace,
                         boost: upgrader,
-                    });
+                    };
+                    allUpgrades.push(upgrade);
+                    if (upgrader.sky === true) {
+                        hasSkyUpgrader = true;
+                    } else {
+                        regularUpgrades.push(upgrade);
+                    }
                 }
             }
 
             const furnace = item.findTrait("Furnace");
-            if (furnace !== undefined) {
+            // Feeder items (e.g. shatterers) have a furnace trait but never grant currency themselves.
+            if (furnace !== undefined && furnace.isCalculatesFurnace === true) {
                 for (const currency of furnace.getCurrencies()) {
-                    const toModify: Map<Currency, Furnace> =
-                        furnace.isCauldron === false ? cauldronPerCurrency : furnacePerCurrency;
+                    const toModify: Map<Currency, Furnace> = furnace.isCauldron
+                        ? cauldronPerCurrency
+                        : furnacePerCurrency;
                     const previous = toModify.get(currency);
                     if (previous === undefined || previous.lessThan(furnace, currency)) {
                         toModify.set(currency, furnace);
@@ -483,24 +691,24 @@ export default class ProgressionEstimationService {
             const charger = item.findTrait("Charger");
             if (charger !== undefined) {
                 for (const currency of charger.getCurrencies()) {
-                    const chargers = bestChargersPerCurrency.get(currency);
-                    if (chargers === undefined) {
-                        bestChargersPerCurrency.set(currency, [charger]);
-                        continue;
-                    }
                     if (charger.ignoreLimit) {
-                        supplementaryChargers.add(charger);
+                        let supplementary = supplementaryChargersPerCurrency.get(currency);
+                        if (supplementary === undefined) {
+                            supplementary = new Set();
+                            supplementaryChargersPerCurrency.set(currency, supplementary);
+                        }
+                        supplementary.add(charger);
                         continue;
                     }
 
-                    if (chargers[1] === undefined || chargers[1].lessThan(charger, currency)) {
-                        chargers[1] = charger;
-                        continue;
+                    let chargers = limitedChargersPerCurrency.get(currency);
+                    if (chargers === undefined) {
+                        chargers = [];
+                        limitedChargersPerCurrency.set(currency, chargers);
                     }
-
-                    if (chargers[0] === undefined || chargers[0].lessThan(charger, currency)) {
-                        chargers[0] = charger;
-                        continue;
+                    // Copies beyond the limit can never charge the same generator.
+                    for (let i = 0; i < math.min(amount, CHARGER_LIMIT); i++) {
+                        chargers.push(charger);
                     }
                 }
             }
@@ -535,6 +743,7 @@ export default class ProgressionEstimationService {
         // second check
         const secondLoopStart = os.clock();
         for (const [itemId, amount] of itemsToUse) {
+            if (amount <= 0) continue;
             const item = Items.getItem(itemId);
             if (item === undefined) continue;
 
@@ -558,75 +767,68 @@ export default class ProgressionEstimationService {
 
         // calculate droplets and its upgrades
         const dropletLoopStart = os.clock();
+        const setUpgradesStart = os.clock();
+        const toUpgradeMap = (list: UpgradeInfo[]) => {
+            const map = new Map<string, UpgradeInfo>();
+            for (let i = 0; i < list.size(); i++) {
+                map.set(tostring(i), list[i]);
+            }
+            return map;
+        };
+        const regularUpgradeMap = toUpgradeMap(regularUpgrades);
+        const allUpgradeMap = toUpgradeMap(allUpgrades);
+        this.profilingStats.dropletSetUpgradesTime += os.clock() - setUpgradesStart;
+
         for (const [droplet, dropRate] of droplets) {
             const getInstanceStart = os.clock();
             const dropletModel = this.MODEL_PER_DROPLET.get(droplet)!;
             const instanceInfo = getAllInstanceInfo(dropletModel);
+            instanceInfo.health = 100; // override health check to make our own damage calculations
             this.profilingStats.dropletGetInstanceInfoTime += os.clock() - getInstanceStart;
 
-            const setUpgradesStart = os.clock();
-            const dropletUpgrades = new Map<string, UpgradeInfo>();
-            instanceInfo.upgrades = dropletUpgrades;
-            let i = 0;
-            for (const upgrade of upgrades) {
-                dropletUpgrades.set(tostring(i), upgrade);
-                i++;
-            }
-            instanceInfo.health = 100; // override health check to make our own damage calculations
-            this.profilingStats.dropletSetUpgradesTime += os.clock() - setUpgradesStart;
+            /**
+             * Values the droplet when routed through the best furnace or cauldron for each currency.
+             * Cauldrons ignore upgraders unless the droplet is a sky droplet, and sky droplets are nerfed in applyFinal.
+             */
+            const evaluateRoute = (upgradeMap: Map<string, UpgradeInfo>, sky: boolean, isCauldron: boolean) => {
+                instanceInfo.upgrades = upgradeMap;
+                instanceInfo.sky = sky ? true : undefined;
+                const result = this.revenueService.calculateDropletValue(dropletModel);
+                if (isCauldron) result.markAsCauldron();
+                result.applySource();
+
+                const operatives = isCauldron ? cauldronPerCurrency : furnacePerCurrency;
+                for (const [currency] of CurrencyBundle.SORTED_DETAILS) {
+                    const operative = operatives.get(currency);
+                    if (operative !== undefined) {
+                        result.applyOperative(stripOperativeToOneCurrency(operative, currency));
+                    }
+                }
+                result.applyFinal();
+                return result.coalesce();
+            };
 
             const calcValueStart = os.clock();
-            const resultInFurnace = this.revenueService.calculateDropletValue(dropletModel);
-            const resultInCauldron = this.revenueService.calculateDropletValue(dropletModel);
-            resultInCauldron.markAsCauldron();
-
-            resultInFurnace.applySource();
-            resultInCauldron.applySource();
-
+            const routes = [
+                evaluateRoute(regularUpgradeMap, false, false),
+                evaluateRoute(regularUpgradeMap, false, true),
+            ];
+            if (hasSkyUpgrader) {
+                routes.push(evaluateRoute(allUpgradeMap, true, false), evaluateRoute(allUpgradeMap, true, true));
+            }
+            instanceInfo.sky = undefined;
             this.profilingStats.dropletCalculateValueTime += os.clock() - calcValueStart;
 
             const applyFurnacesStart = os.clock();
-            for (const [currency] of CurrencyBundle.SORTED_DETAILS) {
-                const furnace = furnacePerCurrency.get(currency);
-                const cauldron = cauldronPerCurrency.get(currency);
-
-                if (furnace) {
-                    resultInFurnace.applyOperative(stripOperativeToOneCurrency(furnace, currency));
-                }
-
-                if (cauldron) {
-                    resultInCauldron.applyOperative(stripOperativeToOneCurrency(cauldron, currency));
-                }
-            }
-
-            resultInFurnace.applyFinal();
-            resultInCauldron.applyFinal();
-
-            const amountWithUpgraders = resultInFurnace.coalesce();
-            const amountWithoutUpgraders = resultInCauldron.coalesce();
-
             const value = new CurrencyBundle();
-            for (const [currency] of CurrencyBundle.SORTED_DETAILS) {
-                const withUpgraders = amountWithUpgraders.get(currency);
-                const withoutUpgraders = amountWithoutUpgraders.get(currency);
-
-                if (withUpgraders === undefined) {
-                    if (withoutUpgraders !== undefined) {
-                        value.set(currency, withoutUpgraders);
+            for (const route of routes) {
+                for (const [currency, amount] of route.amountPerCurrency) {
+                    const best = value.get(currency);
+                    if (best === undefined || amount.moreThan(best)) {
+                        value.set(currency, amount);
                     }
-                    continue;
                 }
-
-                if (withoutUpgraders === undefined) {
-                    if (withUpgraders !== undefined) {
-                        value.set(currency, withUpgraders);
-                    }
-                    continue;
-                }
-
-                value.set(currency, OnoeNum.max(withUpgraders, withoutUpgraders));
             }
-
             this.profilingStats.dropletApplyFurnacesTime += os.clock() - applyFurnacesStart;
 
             revenue = revenue.add(value.div(condension).mulConstant(dropRate));
@@ -634,14 +836,18 @@ export default class ProgressionEstimationService {
         this.profilingStats.calcRevDropletLoopTime += os.clock() - dropletLoopStart;
         const chargerStart = os.clock();
         for (let [currency, amount] of generatorRevenue.amountPerCurrency) {
-            const chargers = bestChargersPerCurrency.get(currency);
+            const chargers = limitedChargersPerCurrency.get(currency);
             if (chargers !== undefined) {
-                for (const charger of chargers) {
-                    amount = charger.apply(new CurrencyBundle().set(currency, amount)).get(currency)!;
+                chargers.sort((a, b) => b.lessThan(a, currency));
+                for (let i = 0; i < math.min(chargers.size(), CHARGER_LIMIT); i++) {
+                    amount = chargers[i].apply(new CurrencyBundle().set(currency, amount)).get(currency)!;
                 }
             }
-            for (const charger of supplementaryChargers) {
-                amount = charger.apply(new CurrencyBundle().set(currency, amount)).get(currency)!;
+            const supplementaryChargers = supplementaryChargersPerCurrency.get(currency);
+            if (supplementaryChargers !== undefined) {
+                for (const charger of supplementaryChargers) {
+                    amount = charger.apply(new CurrencyBundle().set(currency, amount)).get(currency)!;
+                }
             }
             generatorRevenue.set(currency, amount);
         }
@@ -653,7 +859,7 @@ export default class ProgressionEstimationService {
         for (const [_, resetLayer] of pairs(RESET_LAYERS)) {
             const reward = this.resetService.getResetReward(resetLayer);
             if (reward === undefined) continue;
-            revenue = revenue.add(reward.divConstant(500));
+            revenue = revenue.add(reward.divConstant(BALANCE_WINDOW_SECONDS));
         }
         this.profilingStats.calcRevOtherTime += os.clock() - otherStart;
 
@@ -698,7 +904,7 @@ export default class ProgressionEstimationService {
         };
 
         const startClock = os.clock();
-        const progression = this.getProgression();
+        const { progression, unobtained } = this.getProgression();
 
         const entries = new Array<ProgressionReportEntry>();
 
@@ -836,9 +1042,11 @@ export default class ProgressionEstimationService {
                 totalSimulatedTimeLabel: totalSimulatedTime.toString(),
                 averageTimeSeconds: math.round(averageTime.revert()),
                 averageTimeLabel: averageTime.toString(),
+                unobtainedItems: unobtained.size(),
                 limitingCurrencyCounts: limitingCounts,
             },
             progression: entries,
+            unobtained,
             topLongest,
             profiling,
             upgradesSimulated,
@@ -860,9 +1068,11 @@ export default class ProgressionEstimationService {
             totalSimulatedTimeLabel: string;
             averageTimeSeconds: number;
             averageTimeLabel: string;
+            unobtainedItems: number;
             limitingCurrencyCounts: Record<string, number>;
         };
         progression: ProgressionReportEntry[];
+        unobtained: UnobtainedItemEntry[];
         topLongest: Array<{
             rank: number;
             itemName: string;
@@ -885,6 +1095,7 @@ export default class ProgressionEstimationService {
             tl: report.summary.totalSimulatedTimeLabel,
             as: report.summary.averageTimeSeconds,
             al: report.summary.averageTimeLabel,
+            un: report.summary.unobtainedItems,
             lc: report.summary.limitingCurrencyCounts,
         };
 
@@ -972,6 +1183,12 @@ export default class ProgressionEstimationService {
             d: report.runDurationSeconds,
             s: compactSummary,
             p: compactProgression,
+            x: report.unobtained.map((entry) => ({
+                i: entry.itemId,
+                n: entry.itemName,
+                d: entry.difficulty,
+                r: entry.reason,
+            })),
             l: compactTopLongest,
             f: compactProfiling,
             u: compactUpgrades,

@@ -302,6 +302,20 @@
                 </table>
             </section>
 
+            <section aria-labelledby="unobtained-title">
+                <h2 id="unobtained-title">Never Obtained</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Difficulty</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="unobtained-body"></tbody>
+                </table>
+            </section>
+
             <section aria-labelledby="logs-title">
                 <h2 id="logs-title">Execution Logs</h2>
                 <pre id="logs-output">Loading…</pre>
@@ -321,6 +335,7 @@
                 const summaryGrid = document.getElementById("summary-grid");
                 const limitingList = document.getElementById("limiting-list");
                 const longestBody = document.getElementById("top-longest-body");
+                const unobtainedBody = document.getElementById("unobtained-body");
                 const logsOutput = document.getElementById("logs-output");
                 const ttoChart = document.getElementById("tto-chart");
                 const cumulativeChart = document.getElementById("cumulative-chart");
@@ -353,6 +368,7 @@
                         label: "Average TTO",
                         secondaryKey: "averageTimeSeconds",
                     },
+                    { key: "unobtainedItems", label: "Never Obtained" },
                     {
                         key: "longItems",
                         label: "Items Above Threshold",
@@ -558,6 +574,33 @@
                     }
                 }
 
+                function populateUnobtained(rows) {
+                    unobtainedBody.innerHTML = "";
+                    if (!rows || rows.length === 0) {
+                        const tr = document.createElement("tr");
+                        const td = document.createElement("td");
+                        td.colSpan = 3;
+                        td.textContent = "Every item was obtained.";
+                        tr.appendChild(td);
+                        unobtainedBody.appendChild(tr);
+                        return;
+                    }
+
+                    for (const row of rows) {
+                        const tr = document.createElement("tr");
+                        for (const value of [
+                            row.itemName ?? row.itemId ?? "Unknown item",
+                            row.difficulty ?? "",
+                            row.reason ?? "",
+                        ]) {
+                            const td = document.createElement("td");
+                            td.textContent = value;
+                            tr.appendChild(td);
+                        }
+                        unobtainedBody.appendChild(tr);
+                    }
+                }
+
                 function populateLogs(text) {
                     logsOutput.textContent = text ?? "No Roblox log entries captured.";
                 }
@@ -744,21 +787,29 @@
                             showWarning(`Report payload parse error: ${metaMap.payloadError}`);
                         }
 
-                        const [summaryRows, limitingRows, progressionRows, longestRows, profilingRows, logsText] =
-                            await Promise.all([
-                                loadCsv("PROGRESS_ESTIMATION_summary.csv").catch((error) => {
-                                    showWarning(error.message);
-                                    return null;
-                                }),
-                                loadCsv("PROGRESS_ESTIMATION_limiting.csv").catch(() => null),
-                                loadCsv("PROGRESS_ESTIMATION_progression.csv").catch((error) => {
-                                    showWarning(error.message);
-                                    return null;
-                                }),
-                                loadCsv("PROGRESS_ESTIMATION_top_longest.csv").catch(() => null),
-                                loadCsv("PROGRESS_ESTIMATION_profiling.csv").catch(() => null),
-                                loadText("PROGRESS_ESTIMATION_logs.txt").catch(() => null),
-                            ]);
+                        const [
+                            summaryRows,
+                            limitingRows,
+                            progressionRows,
+                            longestRows,
+                            profilingRows,
+                            unobtainedRows,
+                            logsText,
+                        ] = await Promise.all([
+                            loadCsv("PROGRESS_ESTIMATION_summary.csv").catch((error) => {
+                                showWarning(error.message);
+                                return null;
+                            }),
+                            loadCsv("PROGRESS_ESTIMATION_limiting.csv").catch(() => null),
+                            loadCsv("PROGRESS_ESTIMATION_progression.csv").catch((error) => {
+                                showWarning(error.message);
+                                return null;
+                            }),
+                            loadCsv("PROGRESS_ESTIMATION_top_longest.csv").catch(() => null),
+                            loadCsv("PROGRESS_ESTIMATION_profiling.csv").catch(() => null),
+                            loadCsv("PROGRESS_ESTIMATION_unobtained.csv").catch(() => null),
+                            loadText("PROGRESS_ESTIMATION_logs.txt").catch(() => null),
+                        ]);
 
                         if (summaryRows) {
                             populateSummary(csvRowsToMap(summaryRows));
@@ -766,6 +817,7 @@
 
                         populateLimiting(limitingRows ?? []);
                         populateLongest(longestRows ?? []);
+                        populateUnobtained(unobtainedRows ?? []);
                         populateLogs(logsText);
 
                         const progressionPoints = buildProgressionPoints(progressionRows ?? []);
