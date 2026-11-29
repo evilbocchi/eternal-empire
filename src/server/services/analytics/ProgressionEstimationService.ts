@@ -542,7 +542,7 @@ export default class ProgressionEstimationService {
             if (transformer !== undefined) {
                 for (const [droplet, dropRate] of droplets) {
                     const result = transformer.getResult(droplet);
-                    if (result === undefined) continue;
+                    if (result === undefined || result === droplet) continue;
                     if (result.value.canAfford(droplet.value.amountPerCurrency)) {
                         droplets.delete(droplet);
                         let resultDropRate = droplets.get(result) ?? 0;
@@ -845,8 +845,8 @@ export default class ProgressionEstimationService {
             resetLayersSimulated,
         };
 
-        const compactReport = this.buildCompactReport(report);
-        Environment.OriginalG.ProgressEstimated?.(HttpService.JSONEncode(compactReport));
+        Environment.OriginalG.ProgressEstimated?.(HttpService.JSONEncode(this.buildCompactReport(report)));
+        return report;
     }
 
     private buildCompactReport(report: {

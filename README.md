@@ -19,15 +19,14 @@ However, note that we strive to maintain things in a stable state. As such, chan
 
 ## Setup
 
-### Prerequisities
+### Prerequisites
 
 - [Node.js 22+](https://nodejs.org/en/download)
+- [mise](https://mise.jdx.dev/installing-mise.html)
 - [UI Labs (recommended)](https://ui-labs.luau.page/docs/installation)
 - React DevTools 4.9.0 (optional): `npm i -g react-devtools@4.9.0`
 
 ### Build
-
-> If you are using VS Code, an [automatic task](.vscode/tasks.json) is run when opening the project folder that sets up the development environment for you.
 
 To set up the development environment for Eternal Empire, follow these steps:
 
@@ -41,12 +40,15 @@ To set up the development environment for Eternal Empire, follow these steps:
 2. Install dependencies:
 
     ```sh
-    bun install
+    mise trust
+    mise install
     ```
 
-3. Install Rojo:
-    - Rojo is bundled with this project, accessible with `npx rojo`. For operating systems that do not support the existing pre-built binaries, follow the [crates.io installation](https://rojo.space/docs/v7/getting-started/installation/) of Rojo.
-    - However, you will need to install the Roblox Studio plugin for Rojo yourself. To do so, either try running `npx rojo plugin install` or follow the [official documentation](https://rojo.space/docs/v7/getting-started/installation/).
+3. Install the [Rojo plugin for Roblox Studio](https://rojo.space/docs/v7/getting-started/installation/):
+
+    ```sh
+    rojo plugin install
+    ```
 
 4. Run the environment:
 

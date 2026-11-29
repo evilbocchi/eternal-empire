@@ -8,20 +8,28 @@
             "type": "shell",
             "command": "bun run dev",
             "isBackground": true,
-            "problemMatcher": [
-                "$tsc-watch",
-                {
-                    "owner": "typescript",
-                    "fileLocation": ["relative", "${workspaceFolder}"],
-                    "pattern": {
-                        "regexp": "^(.+\\.ts):(\\d+):(\\d+) - error TS roblox-ts: (.*)$",
+            "problemMatcher": {
+                "owner": "typescript",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "pattern": [
+                    {
+                        "regexp": "^(error|warning): (.+)$",
+                        "severity": 1,
+                        "message": 2
+                    },
+                    {
+                        "regexp": "^\\s+--> (.+):(\\d+):(\\d+)$",
                         "file": 1,
                         "line": 2,
-                        "column": 3,
-                        "message": 4
+                        "column": 3
                     }
+                ],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^\\s+\\d{2}:\\d{2}:\\d{2} \\d+ files? changed",
+                    "endsPattern": "watching for changes"
                 }
-            ],
+            },
             "presentation": {
                 "reveal": "never",
                 "panel": "dedicated"
@@ -35,7 +43,7 @@
             "dependsOn": "bun: install",
             "dependsOrder": "sequence",
             "type": "shell",
-            "command": "bun run dev:plugin",
+            "command": "mise exec -- bun run dev:plugin",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": {

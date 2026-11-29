@@ -1,7 +1,7 @@
 import { afterAll, mock } from "bun:test";
 import path from "node:path";
-import { PROJECT_ROOT, SRC_ROOT } from "./compiler/compile";
-import "./compiler/plugin";
+import { SRC_ROOT } from "./compiler/compile";
+import { installSandbox } from "./sandbox";
 
 type Runtime = typeof import("./runtime");
 const isolatedDirectories = [SRC_ROOT, path.join(import.meta.dir, "runtime"), path.join(import.meta.dir, "shims")];
@@ -28,15 +28,7 @@ function beginTestFile() {
         },
     };
 
-    runtime.installRuntime({ projectRoot: PROJECT_ROOT, projectFile: "sandbox.project.json" });
-    // NPC.ts captures this folder at import time and moves it into ServerStorage.
-    const workspace = runtime.getService("Workspace");
-    if (workspace.FindFirstChild("NPCs") === undefined) {
-        const npcs = runtime.rt.newInstance("Folder");
-        npcs.Name = "NPCs";
-        npcs.Parent = workspace;
-    }
-
+    installSandbox(runtime);
     require(path.join(SRC_ROOT, "tests", "setup.ts"));
 }
 
