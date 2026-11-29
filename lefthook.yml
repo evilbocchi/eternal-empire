@@ -1,0 +1,5 @@
+pre-commit:
+  commands:
+    format:
+      run: bun run format
+      stage_fixed: true
