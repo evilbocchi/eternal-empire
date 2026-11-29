@@ -144,12 +144,6 @@
                 "$path": "out/tests"
             }
         },
-        "SoundService": {
-            "$className": "SoundService",
-            "$properties": {
-                "RespectFilteringEnabled": true
-            }
-        },
         "StarterPlayer": {
             "$className": "StarterPlayer",
             "StarterPlayerScripts": {
@@ -223,13 +217,6 @@
             "Waypoints": {
                 "$className": "Folder",
                 "$ignoreUnknownInstances": true
-            },
-            "$properties": {
-                "FilteringEnabled": true,
-                "PredictiveStreamingMode": {
-                    "Enum": 0
-                },
-                "UseNewLuauTypeSolver": "Enabled"
             }
         }
     },
