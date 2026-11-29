@@ -141,5 +141,7 @@ export const afterAll = bunTest.afterAll;
 export const afterEach = bunTest.afterEach;
 export const xit = bunTest.it.skip;
 export const xdescribe = bunTest.describe.skip;
-export const fit = bunTest.it.only;
-export const fdescribe = bunTest.describe.only;
+export const fit = ((...args: Parameters<typeof bunTest.it.only>) =>
+    bunTest.it.only(...args)) as typeof bunTest.it.only;
+export const fdescribe = ((...args: Parameters<typeof bunTest.describe.only>) =>
+    bunTest.describe.only(...args)) as typeof bunTest.describe.only;
