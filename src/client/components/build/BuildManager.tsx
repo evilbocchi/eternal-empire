@@ -408,6 +408,14 @@ namespace BuildManager {
 
         if (status === 1) {
             deselectAll();
+        } else if (status === 2) {
+            // The originally picked-up item has now been placed. The selection continues as a fresh
+            // item from the inventory, so it no longer has an original spot to revert to.
+            for (const [selectedModel] of selected) {
+                const modelInfo = getAllInstanceInfo(selectedModel);
+                modelInfo.initialPosition = undefined;
+                modelInfo.initialRotation = undefined;
+            }
         }
     }
 
