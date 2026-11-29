@@ -86,5 +86,13 @@
         "typescript/prefer-as-const": "error",
         "typescript/prefer-namespace-keyword": "error",
         "typescript/triple-slash-reference": "error"
-    }
+    },
+    "overrides": [
+        {
+            "files": ["plugin/**/*.js"],
+            "rules": {
+                "relativeImportPaths/no-relative-import-paths": "off"
+            }
+        }
+    ]
 }
