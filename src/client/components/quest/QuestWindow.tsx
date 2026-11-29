@@ -62,12 +62,12 @@ export default function QuestWindow() {
 
                 // Completed quests go to bottom
                 if (aCompleted !== bCompleted) {
-                    return aCompleted;
+                    return !aCompleted;
                 }
 
                 // Below requirement quests go to middle
                 if (aBelowReq !== bBelowReq) {
-                    return aBelowReq;
+                    return !aBelowReq;
                 }
 
                 // Otherwise sort by level then order

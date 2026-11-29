@@ -63,6 +63,7 @@ export = new Quest(script.Name)
                     stage.complete();
                 });
                 return () => {
+                    ReplicatedStorage.SetAttribute("NewBeginningsWakingUp", false);
                     stageDialogueConn.disconnect();
                     continuationConn.disconnect();
                 };
@@ -77,7 +78,6 @@ export = new Quest(script.Name)
             .onReached((stage) => {
                 Tria.rootPart!.CFrame = Tria.startingCFrame;
                 Tria.stopAnimation("Default");
-                ReplicatedStorage.SetAttribute("NewBeginningsWakingUp", false);
 
                 task.wait(1);
 
@@ -151,9 +151,9 @@ export = new Quest(script.Name)
                     ).root;
                 let completed = false;
                 let continuationConn: RBXScriptConnection;
-                const connection = Server.Currency.balanceChanged.connect((balance) => {
-                    const funds = balance.get("Funds");
-                    if (completed === false && funds !== undefined && !funds.lessEquals(0)) {
+                const checkFunds = () => {
+                    const funds = Server.Currency.get("Funds");
+                    if (!completed && funds.moreThan(0)) {
                         completed = true;
                         continuationConn = continuation.finished.connect(() => {
                             triaToStart().onComplete(() => {
@@ -163,7 +163,9 @@ export = new Quest(script.Name)
                         });
                         continuation.talk();
                     }
-                });
+                };
+                const connection = Server.Currency.balanceChanged.connect(checkFunds);
+                checkFunds();
                 return () => {
                     connection.disconnect();
                     continuationConn?.Disconnect();

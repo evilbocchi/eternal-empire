@@ -41,11 +41,11 @@ export class Stage {
     private reachedCallback?: (stage: this) => () => void;
     private completedCallback?: (stage: this) => void;
 
-    private reached = false;
+    private cleanup?: () => void;
     private completed = false;
     private cframeChangedConnection: RBXScriptConnection | undefined;
 
-    constructor() {}
+    constructor(readonly requiredQuestId?: string) {}
 
     /**
      * Sets the description for this stage.
@@ -149,28 +149,34 @@ export class Stage {
      * @returns A cleanup function to call when the stage is no longer needed.
      */
     reach() {
-        if (this.reached) {
-            // Prevent multiple reaches
-            return () => {};
-        }
+        if (this.cleanup !== undefined) return this.cleanup;
 
-        this.reached = true;
         const dialogue = this.dialogue;
-        if (dialogue) dialogue.add();
-
-        const cleanup = this.reachedCallback?.(this);
-
-        return () => {
-            if (dialogue) dialogue.remove();
-            cleanup?.();
+        let onLeave: (() => void) | undefined;
+        const leave = () => {
+            if (this.cleanup !== leave) return;
+            this.cleanup = undefined;
+            dialogue?.remove();
+            onLeave?.();
         };
+        this.cleanup = leave;
+        this.completed = false;
+        dialogue?.add();
+        onLeave = this.reachedCallback?.(this);
+        // The callback may complete the stage (or yield while it is removed) before returning.
+        if (this.cleanup !== leave) onLeave?.();
+        return leave;
+    }
+
+    leave() {
+        this.cleanup?.();
     }
 
     /**
      * Completes the stage, firing the completed signal.
      */
     complete() {
-        if (this.completed) {
+        if (this.cleanup === undefined || this.completed) {
             return;
         }
         this.completed = true;
@@ -181,7 +187,7 @@ export class Stage {
      * Unloads the stage and its resources.
      */
     unload() {
-        this.dialogue?.remove();
+        this.leave();
         this.cframeChangedConnection?.Disconnect();
         table.clear(this);
     }
@@ -223,7 +229,6 @@ export default class Quest extends Identifiable {
             this.reachStages();
         },
     );
-    static readonly CLEANUP_PER_STAGE = new Map<Stage, () => void>();
 
     static readonly COLORS = [
         Color3.fromRGB(253, 41, 67),
@@ -277,18 +282,20 @@ export default class Quest extends Identifiable {
                 if (newStage === undefined) {
                     return;
                 }
-                Quest.CLEANUP_PER_STAGE.get(stage)?.();
+                stage.leave();
                 print(`Completed stage ${index} in ${this.id}, now in stage ${newStage}`);
+
+                if (newStage !== -1) Quest.reachStages();
 
                 // Log analytics for quest progression
                 const player = Players.GetPlayers()[0];
                 if (player !== undefined)
                     AnalyticsService.LogOnboardingFunnelStepEvent(player, index + 1, `Quest ${this.name}`);
-                Quest.reachStages();
             });
         });
 
         return () => {
+            this.completionDialogue?.remove();
             this.stages.forEach((stage) => {
                 stage.unload();
             });
@@ -360,15 +367,7 @@ export default class Quest extends Identifiable {
         if (!depQuest) {
             throw `Quest not found for ID: ${questId}`;
         }
-        const stage = new Stage()
-            .setDescription(`Complete the quest "${depQuest.name}" before starting this.`)
-            .onReached(() => {
-                while (!Quest.REGISTRY.OBJECTS.get(questId)?.completed) {
-                    task.wait(2);
-                }
-                stage.complete();
-                return () => {};
-            });
+        const stage = new Stage(questId).setDescription(`Complete the quest "${depQuest.name}" before starting this.`);
         return this.setStage(1, stage);
     }
 
@@ -424,39 +423,27 @@ export default class Quest extends Identifiable {
      *          Returns -1 if the quest is now completed.
      */
     advance(current: number, stagePerQuest = Server.empireData.quests) {
-        const currentStage = stagePerQuest.get(this.id);
-
-        // Skip if quest is already completed
-        if (currentStage === -1) {
-            return;
+        if ((stagePerQuest.get(this.id) ?? 0) !== current || this.stages[current] === undefined) return;
+        const nextStage = current + 1;
+        if (nextStage === this.stages.size()) {
+            this.complete(stagePerQuest);
+            return -1;
         }
-
-        const stageSize = this.stages.size();
-        const newStage = (currentStage ?? 0) + 1;
-
-        // Validate stage progression order
-        if (newStage !== current + 1) {
-            return;
-        }
-
-        // Determine next stage or completion
-        const n = newStage > stageSize - 1 ? -1 : newStage;
-        stagePerQuest.set(this.id, n);
-        if (n === -1) {
-            this.complete();
-        }
-        return n;
+        stagePerQuest.set(this.id, nextStage);
+        return nextStage;
     }
 
     /**
      * Completes the quest, triggering rewards and cleanup.
      */
-    complete() {
-        if (this.completed) return warn(`Quest ${this.id} is already completed`);
+    complete(stagePerQuest = Server.empireData.quests) {
+        if (stagePerQuest.get(this.id) === -1) return;
+        stagePerQuest.set(this.id, -1);
         this.completed = true;
 
         Packets.questCompleted.toAllClients(this.id);
         const reward = this.reward;
+        if (reward.area !== undefined) Server.Area.unlockArea(reward.area);
 
         // Award experience points
         if (reward.xp !== undefined) {
@@ -479,6 +466,7 @@ export default class Quest extends Identifiable {
                 Server.Item.giveItem(item, amount);
             }
         }
+        if (stagePerQuest === Server.empireData.quests) Quest.reachStages();
     }
 
     /**
@@ -496,14 +484,11 @@ export default class Quest extends Identifiable {
                 while (Server.empireData === undefined && !halted) {
                     task.wait();
                 }
-                Quest.reachStages(level);
+                if (!halted) Quest.reachStages(level);
             });
             return;
         }
 
-        if (level === undefined) {
-            level = empireData.level;
-        }
         const stagePerQuest = empireData.quests;
         if (stagePerQuest === undefined) {
             return;
@@ -512,34 +497,25 @@ export default class Quest extends Identifiable {
         for (const [id, quest] of Quest.REGISTRY.OBJECTS) {
             const current = stagePerQuest.get(id) ?? 0;
 
-            // Clean up all other stages
-            for (let i = 0; i < quest.stages.size(); i++) {
-                if (i !== current) this.CLEANUP_PER_STAGE.get(quest.stages[i])?.();
+            const activeStage =
+                current >= 0 && quest.level <= (level ?? empireData.level) ? quest.stages[current] : undefined;
+            for (const stage of quest.stages) {
+                if (stage !== activeStage) stage.leave();
             }
 
-            // Skip quests above player level
-            if (quest.level > level) {
+            if (current === -1) {
+                // Older saves may have completed the quest without receiving its area unlock.
+                if (!quest.completed && quest.reward.area !== undefined) Server.Area.unlockArea(quest.reward.area);
+                quest.completed = true;
+                quest.completionDialogue?.add(0);
                 continue;
             }
 
-            // Handle already completed quests
-            if (current === -1) {
-                quest.completed = true;
-                const completionDialogue = quest.completionDialogue;
-                if (completionDialogue) {
-                    completionDialogue.add();
-                }
-            }
-
-            const stage = quest.stages[current];
-
-            // Reach the current stage, set up cleanup
-            if (stage !== undefined) {
-                const cleanup = stage.reach();
-                this.CLEANUP_PER_STAGE.set(stage, () => {
-                    cleanup();
-                    this.CLEANUP_PER_STAGE.delete(stage);
-                });
+            if (quest.completed) quest.completionDialogue?.remove();
+            quest.completed = false;
+            activeStage?.reach();
+            if (activeStage?.requiredQuestId !== undefined && stagePerQuest.get(activeStage.requiredQuestId) === -1) {
+                activeStage.complete();
             }
         }
     }

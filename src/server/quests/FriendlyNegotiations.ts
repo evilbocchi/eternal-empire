@@ -214,8 +214,7 @@ export = new Quest(script.Name)
                 ).monologue("I... I hope it works... fingers crossed...").root;
                 replacement.add();
                 const connection = stage.dialogue!.finished.connect(() => {
-                    Server.Quest.takeQuestItem(SkillPod, 1);
-                    stage.complete();
+                    if (Server.Quest.takeQuestItem(SkillPod, 1)) stage.complete();
                 });
                 return () => {
                     connection.disconnect();

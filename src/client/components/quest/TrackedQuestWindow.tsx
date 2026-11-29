@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "@rbxts/react";
+import React, { useBinding, useEffect, useRef, useState } from "@rbxts/react";
 import { ReplicatedStorage, RunService, Workspace } from "@rbxts/services";
 import { questState } from "client/components/quest/QuestState";
 import { useQuestData } from "client/components/quest/useQuestData";
@@ -36,6 +36,26 @@ export function getPositionDetails(id?: string, quest?: QuestInfo, stageNum = 0)
     return { description, position, key };
 }
 
+export function useStageDescription(
+    id: string | undefined,
+    quest: QuestInfo | undefined,
+    stage: number,
+    visible = true,
+) {
+    const { description, key } = getPositionDetails(id, quest, stage);
+    const [text, setText] = useBinding(description);
+    useEffect(() => {
+        if (!visible) return;
+        setText(description);
+        if (!key || !quest?.stages[stage]?.description.find("%coords%", 1, true)[0]) return;
+        const connection = ReplicatedStorage.GetAttributeChangedSignal(key).Connect(() => {
+            setText(getPositionDetails(id, quest, stage).description);
+        });
+        return () => connection.Disconnect();
+    }, [id, quest, stage, visible]);
+    return { text, key };
+}
+
 export default function TrackedQuestWindow() {
     const ref = useRef<Frame>();
     const [trackerBeam, setTrackerBeam] = useState<Beam>();
@@ -43,7 +63,7 @@ export default function TrackedQuestWindow() {
     const { questInfo, stagePerQuest, trackedQuest } = useQuestData();
     const currentQuest = trackedQuest ? questInfo.get(trackedQuest) : undefined;
     const currentStage = trackedQuest ? (stagePerQuest.get(trackedQuest) ?? 0) : 0;
-    const { description, key } = getPositionDetails(trackedQuest, currentQuest, currentStage);
+    const { text, key } = useStageDescription(trackedQuest, currentQuest, currentStage);
 
     const openPosition = new UDim2(1, -5, 0, 30);
     const closedPosition = openPosition.add(new UDim2(0, 0, 0, -100));
@@ -67,11 +87,13 @@ export default function TrackedQuestWindow() {
         } else {
             setVisible(false);
         }
+    }, [trackedQuest, currentQuest, currentStage]);
 
+    useEffect(() => {
         const onPositionUpdated = (newPosition: Vector3 | undefined) => {
             if (trackerPart === undefined || trackerBeam === undefined) return;
             if (newPosition) {
-                trackerPart.Position = newPosition ?? new Vector3(0, -500, 0);
+                trackerPart.Position = newPosition;
                 trackerBeam.Enabled = true;
             } else {
                 trackerBeam.Enabled = false;
@@ -87,7 +109,7 @@ export default function TrackedQuestWindow() {
         return () => {
             connection?.Disconnect();
         };
-    }, [key, currentStage]);
+    }, [key, trackerBeam, trackerPart]);
 
     useEffect(() => {
         if (trackerBeam === undefined || currentQuest === undefined) return;
@@ -222,7 +244,7 @@ export default function TrackedQuestWindow() {
                 FontFace={RobotoSlabBold}
                 LayoutOrder={1}
                 Size={new UDim2(1, 0, 0, 0)}
-                Text={description}
+                Text={text}
                 TextColor3={Color3.fromRGB(182, 182, 182)}
                 TextSize={20}
                 TextWrapped={true}

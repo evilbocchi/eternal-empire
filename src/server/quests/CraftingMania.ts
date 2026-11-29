@@ -5,6 +5,7 @@ import EarningCapital from "server/quests/EarningCapital";
 import Quest, { Stage } from "server/quests/Quest";
 import { Server } from "shared/api/APIExpose";
 import { WAYPOINTS } from "shared/constants";
+import Item from "shared/item/Item";
 import Shop from "shared/item/traits/Shop";
 import ExcavationStone from "shared/items/excavation/ExcavationStone";
 import WhiteGem from "shared/items/excavation/WhiteGem";
@@ -18,6 +19,10 @@ import Grass from "shared/items/negative/tfd/Grass";
 import OverengineeredGenerator from "shared/items/negative/trueease/OverengineeredGenerator";
 
 const craftingTableModel = WAYPOINTS.CraftingTable;
+const materials = new Map<Item, number>([
+    [Wool, 1],
+    [Grass, 3],
+]);
 
 const chuckToCraftingTable = Chuck.createPathfindingOperation(
     Chuck.startingCFrame,
@@ -133,10 +138,11 @@ export = new Quest(script.Name)
                 });
 
                 const itemedConn = sufficientDialogue.finished.connect(() => {
-                    if (Server.Quest.takeQuestItem(Wool, 1) && Server.Quest.takeQuestItem(Grass, 3)) stage.complete();
+                    if (Server.Quest.takeQuestItems(materials)) stage.complete();
                 });
                 return () => {
                     ricargDialogueConn.disconnect();
+                    ricargDialogue.remove();
                     stageDialogueConn.disconnect();
                     itemedConn.disconnect();
                 };

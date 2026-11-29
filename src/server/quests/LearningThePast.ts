@@ -55,11 +55,22 @@ const oldNoobToEnterCave = OldNoob.createPathfindingOperation(
     false,
 );
 
+function openWall() {
+    suspiciousWall.FindFirstChild("Keyhole")?.Destroy();
+    suspiciousWall.FindFirstChildOfClass("ProximityPrompt")?.Destroy();
+    suspiciousWall.Transparency = 1;
+    suspiciousWall.CanCollide = false;
+}
+
+let openingWall = false;
 const unlockWall = () => {
-    const keyhole = suspiciousWall.WaitForChild("Keyhole") as BasePart;
+    if (openingWall || Server.Event.isEventCompleted("SuspiciousWallOpened")) return;
+    const keyhole = suspiciousWall.FindFirstChild("Keyhole") as BasePart | undefined;
+    if (!keyhole) return;
     const inc = new Vector3(90, 0, 0);
     const keyModel = IrregularlyShapedKey.MODEL?.Clone();
     if (keyModel === undefined) return;
+    openingWall = true;
     keyModel.PrimaryPart!.CFrame = WAYPOINTS.LearningThePastKey.CFrame;
     keyModel.Parent = Workspace;
     const tweenInfo = new TweenInfo(0.5);
@@ -71,10 +82,7 @@ const unlockWall = () => {
     }).Play();
     task.delay(1, () => {
         keyModel.Destroy();
-        keyhole.Destroy();
-        suspiciousWall.FindFirstChildOfClass("ProximityPrompt")?.Destroy();
-        suspiciousWall.Transparency = 1;
-        suspiciousWall.CanCollide = false;
+        openWall();
         spawnExplosion(suspiciousWall.Position);
         emitEffect("Sparks", suspiciousWall, 2);
         playSound("ExplosiveUnlock.mp3", suspiciousWall);
@@ -201,24 +209,26 @@ export = new Quest(script.Name)
             librarianDialogue.add();
             pasalDialogue.add();
             const librarianConn = librarianDialogue.finished.connect(() => {
-                Server.Quest.takeQuestItem(IrregularlyShapedKey, 1);
-                Server.Quest.giveQuestItem(IrregularlyShapedKey, 1);
+                if ((Server.empireData.items.inventory.get(IrregularlyShapedKey.id) ?? 0) < 1) {
+                    Server.Quest.giveQuestItem(IrregularlyShapedKey, 1);
+                }
                 librarianDialogue.remove();
             });
             const pasalConn = pasalDialogue.finished.connect(() => {
-                if (Server.Quest.takeQuestItem(IrregularlyShapedKey, 1) === true) {
+                if (Server.Item.getAvailableAmount(IrregularlyShapedKey) > 0) {
                     continuation.talk();
                 }
             });
             const continuationConn = continuation.finished.connect(() => {
-                stage.complete();
                 Server.Event.setEventCompleted("PasalReveal", true);
-                Server.Quest.giveQuestItem(IrregularlyShapedKey, 1);
+                stage.complete();
             });
             return () => {
                 librarianConn.disconnect();
                 pasalConn.disconnect();
                 continuationConn.disconnect();
+                librarianDialogue.remove();
+                pasalDialogue.remove();
                 for (const dialogue of dialogues) {
                     dialogue.remove();
                 }
@@ -454,7 +464,6 @@ export = new Quest(script.Name)
                 oldNoobToEnterCave().onComplete(() => {
                     OldNoob.rootPart!.CFrame = OldNoob.startingCFrame;
                 });
-                new Dialogue(Pasal, "What am I witnessing...").add(69);
                 task.delay(1, () => new Dialogue(Pasal, "I'll stay back for a bit. I'm just... shocked...").talk());
                 stage.complete();
             });
@@ -479,7 +488,12 @@ export = new Quest(script.Name)
             if (!isCompleted) return;
             SuspiciousWall.dialogueUponInteract(keyUsed);
         });
-        Server.Event.setEventCompleted("SuspiciousWallOpened", false);
+        if (Server.Event.isEventCompleted("SuspiciousWallOpened")) openWall();
+        else if (Server.empireData.unlockedAreas.has("MagicalHideout")) {
+            // Older servers cleared the wall flag on load, even after unlocking the area.
+            openWall();
+            Server.Event.setEventCompleted("SuspiciousWallOpened", true);
+        }
         keyUsed.finished.connect(() => {
             unlockWall();
         });

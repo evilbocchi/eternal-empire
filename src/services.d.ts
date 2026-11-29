@@ -56,6 +56,7 @@ interface Workspace_Waypoints extends Folder {
     ToTheVillageEmpoweredBrick: Part;
     ToTheVillageRefugeeIntermittentIsles: Part;
     LudicrousEscapeSimpulOut: Part;
+    MoldyAmbitionsMoldRelocated: Part;
     ToTheVillageRefugeeEnteringPoliceStation: Part;
     StartCamera: Part;
     TimeShop: Part;

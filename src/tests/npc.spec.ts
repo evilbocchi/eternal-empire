@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from "@rbxts/jest-globals";
 import { ServerStorage } from "@rbxts/services";
 import NPC, { Dialogue } from "server/interactive/npc/NPC";
+import Packets from "shared/Packets";
 
 describe("npc interaction gating", () => {
     let npc: NPC;
@@ -46,6 +47,16 @@ describe("npc interaction gating", () => {
         const npcFolder = ServerStorage.FindFirstChild("NPCs");
         npcFolder?.FindFirstChild("TestNPC")?.Destroy();
         jest.restoreAllMocks();
+    });
+
+    it("finishes a dialogue only once even if Next is pressed after it ends", () => {
+        const dialogue = new Dialogue(npc, "Done");
+        let completions = 0;
+        dialogue.finished.connect(() => completions++);
+        dialogue.talk();
+        expect(Packets.nextDialogue.toServer()).toBe(true);
+        expect(Packets.nextDialogue.toServer()).toBe(true);
+        expect(completions).toBe(1);
     });
 
     it("disables prompt while pathfinding and restores after completion", () => {
@@ -98,5 +109,16 @@ describe("npc interaction gating", () => {
 
         getWaypointsSpy.mockRestore();
         pathfindSpy.mockRestore();
+    });
+
+    it("finishes a no-route escort on each use, including callbacks registered after arrival", () => {
+        jest.spyOn(npc, "getWaypoints").mockReturnValue(undefined);
+        const start = npc.createPathfindingOperation(npc.startingCFrame, npc.startingCFrame, false);
+        let arrivals = 0;
+        for (let i = 0; i < 2; i++) {
+            start().onComplete(() => arrivals++);
+            expect(arrivals).toBe(i + 1);
+            expect(npc.prompt!.GetAttribute("MovementLocked")).toBe(false);
+        }
     });
 });

@@ -57,13 +57,14 @@ export = new Quest(script.Name)
                     .monologue("What are you waiting for? Go wild with it!").root;
 
                 const stageDialogueConn = stage.dialogue!.finished.connect(() => {
-                    if (Server.Currency.purchase(req)) {
+                    const [canAfford] = Server.Currency.canAfford(req);
+                    if (canAfford) {
                         continuation.talk();
                     }
                 });
 
                 const continuationConn = continuation.finished.connect(() => {
-                    stage.complete();
+                    if (Server.Currency.purchase(req)) stage.complete();
                 });
 
                 return () => {

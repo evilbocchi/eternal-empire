@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useRef } from "@rbxts/react";
 import { TweenService } from "@rbxts/services";
-import { getPositionDetails } from "client/components/quest/TrackedQuestWindow";
+import { useStageDescription } from "client/components/quest/TrackedQuestWindow";
 import { getLengthColor, getLengthName, getRewardLabel } from "client/components/quest/useQuestData";
 import { getAsset } from "shared/asset/AssetMap";
 import { RobotoSlabBold, RobotoSlabExtraBold, RobotoSlabHeavy, RobotoSlabMedium } from "shared/asset/GameFonts";
@@ -30,6 +30,7 @@ function QuestOption({
     const belowRequirement = level < quest.level;
     const isCompleted = currentStage < 0;
     const isAvailable = !isCompleted && !belowRequirement;
+    const { text } = useStageDescription(questId, quest, currentStage, isExpanded);
 
     // Create ref for the arrow image
     const arrowRef = useRef<ImageLabel>();
@@ -181,7 +182,7 @@ function QuestOption({
                         FontFace={RobotoSlabMedium}
                         LayoutOrder={1}
                         Size={new UDim2(0.9, 0, 0, 0)}
-                        Text={getPositionDetails(questId, quest, currentStage).description}
+                        Text={text}
                         TextColor3={Color3.fromRGB(255, 255, 255)}
                         TextSize={20}
                         TextWrapped={true}

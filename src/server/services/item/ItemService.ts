@@ -199,6 +199,19 @@ export default class ItemService implements OnInit, OnStart, OnGameAPILoaded {
         return math.max(regularCount + challengeBonusCount - researchingCount, 0);
     }
 
+    /** Remove the entire hand-in or leave the inventory untouched. */
+    takeItems(items: ReadonlyMap<Item, number>) {
+        for (const [item, amount] of items) {
+            if (item.isA("Unique")) throw `Cannot take unique item '${item.id}' by quantity.`;
+            if (amount <= 0 || amount % 1 !== 0) return false;
+            // Challenge bonuses count toward availability but are not owned copies to hand in.
+            if ((this.inventory.get(item.id) ?? 0) < amount || this.getAvailableAmount(item) < amount) return false;
+        }
+        for (const [item, amount] of items) this.inventory.set(item.id, this.inventory.get(item.id)! - amount);
+        this.hasInventoryChanged = true;
+        return true;
+    }
+
     /**
      * Gets the number of times an item has been bought.
      *

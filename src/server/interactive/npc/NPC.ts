@@ -60,7 +60,7 @@ export default class NPC extends Identifiable {
     readonly priorityPerDialogue = new Map<Dialogue, number>();
     readonly animTrackPerType = new Map<NPCAnimationType, AnimationTrack>();
     readonly runningAnimTrackPerType = new Map<NPCAnimationType, AnimationTrack>();
-    readonly runningPathfinds = new Set<RBXScriptConnection>();
+    private readonly runningPathfinds = new Set<() => void>();
 
     defaultName: string;
     startingCFrame = new CFrame();
@@ -190,7 +190,6 @@ export default class NPC extends Identifiable {
         // Handle NPC interaction
         const defaultDialogues = this.defaultDialogues;
         let defaultDialogueIndex = 0;
-        const defaultDialoguesCount = defaultDialogues.size();
 
         const promptCleanup = CustomProximityPrompt.onTrigger(prompt, (player) => {
             print(`${player?.Name} interacted`);
@@ -207,8 +206,8 @@ export default class NPC extends Identifiable {
             }
             if (highestDialogue !== undefined) {
                 highestDialogue.talk();
-            } else {
-                if (defaultDialogueIndex >= defaultDialoguesCount) defaultDialogueIndex = defaultDialogueIndex - 1;
+            } else if (!defaultDialogues.isEmpty()) {
+                defaultDialogueIndex = math.min(defaultDialogueIndex, defaultDialogues.size() - 1);
                 defaultDialogues[defaultDialogueIndex].talk();
                 defaultDialogueIndex++;
             }
@@ -229,9 +228,7 @@ export default class NPC extends Identifiable {
             for (const [, animTrack] of this.animTrackPerType) {
                 animTrack.Stop();
             }
-            for (const connection of this.runningPathfinds) {
-                connection.Disconnect();
-            }
+            for (const cancel of this.runningPathfinds) cancel();
 
             this.model?.Destroy();
         };
@@ -475,25 +472,21 @@ export default class NPC extends Identifiable {
         rootPart.Anchored = false;
 
         // Cancel any ongoing pathfinding
-        for (const connection of this.runningPathfinds) {
-            connection.Disconnect();
-        }
-        this.runningPathfinds.clear();
-        this.releaseMovementLock();
+        for (const cancel of this.runningPathfinds) cancel();
 
         // Load waypoints and tweens
         let waypoints: PathWaypoint[] | undefined;
         task.spawn(() => {
-            waypoints = this.getWaypoints(source.Position, destination.Position, agentParams);
-            if (waypoints === undefined || waypoints.isEmpty()) {
-                throw `No valid waypoints found from ${source.Position} to ${destination.Position} for ${humanoid.Parent?.Name}`;
+            const [ok, result] = pcall(() => this.getWaypoints(source.Position, destination.Position, agentParams));
+            waypoints = ok && result !== undefined ? result : [];
+            if (waypoints.isEmpty()) {
+                warn(`No route to ${destination.Position} for ${this.id}; using the destination tween`);
             }
         });
 
         const tween = TweenService.Create(rootPart, new TweenInfo(1), {
             CFrame: destination,
         });
-        let toCall = false;
 
         /**
          * Starts the pathfinding operation.
@@ -508,51 +501,49 @@ export default class NPC extends Identifiable {
             }
 
             const callbacks = new Set<() => unknown>();
+            let arrived = false;
             const body = {
                 waypoints,
                 fittingTween: tween,
                 onComplete: (callback: () => unknown) => {
-                    callbacks.add(callback);
+                    if (arrived) callback();
+                    else callbacks.add(callback);
                 },
             };
 
             const movementLockToken = this.acquireMovementLock();
-
-            const pathConnection = this.pathfind(waypoints, () => {
+            let pathConnection: RBXScriptConnection | undefined;
+            let proximityConnection: RBXScriptConnection | undefined;
+            const cancel = () => {
+                pathConnection?.Disconnect();
+                proximityConnection?.Disconnect();
+                this.runningPathfinds.delete(cancel);
+                this.releaseMovementLock(movementLockToken);
+            };
+            const finish = () => {
+                if (!this.runningPathfinds.has(cancel)) return;
+                arrived = true;
+                cancel();
+                for (const callback of callbacks) callback();
+                callbacks.clear();
+            };
+            this.runningPathfinds.add(cancel);
+            pathConnection = this.pathfind(waypoints, () => {
                 if (playTween) tween.Play();
-                if (requiresPlayer === false) {
-                    toCall = true;
-                }
+                if (requiresPlayer === false) finish();
             });
-
-            if (pathConnection === undefined) {
-                this.releaseMovementLock(movementLockToken);
-                return body;
-            }
-
-            const connection = RunService.Heartbeat.Connect(() => {
-                for (const character of getAllPlayerCharacters()) {
-                    const pivot = character.GetPivot();
-                    if (destination.Position.sub(pivot.Position).Magnitude < 10) {
-                        if (playTween) tween.Play();
-                        toCall = true;
-                        connection.Disconnect();
-                        return;
+            if (pathConnection === undefined) cancel();
+            else if (requiresPlayer !== false) {
+                proximityConnection = RunService.Heartbeat.Connect(() => {
+                    for (const character of getAllPlayerCharacters()) {
+                        if (destination.Position.sub(character.GetPivot().Position).Magnitude < 10) {
+                            if (playTween) tween.Play();
+                            finish();
+                            return;
+                        }
                     }
-                }
-            });
-            task.spawn(() => {
-                while (!toCall) {
-                    RunService.Heartbeat.Wait();
-                }
-                print("Reached point", this.model?.Name, destination.Position);
-                for (const callback of callbacks) {
-                    callback();
-                }
-                connection.Disconnect();
-                this.releaseMovementLock(movementLockToken);
-            });
-            this.runningPathfinds.add(connection);
+                });
+            }
             return body;
         };
         return start;
@@ -570,6 +561,7 @@ export const EMPTY_NPC = new NPC("Empty");
 export class Dialogue<T extends NPC = NPC> {
     static readonly proximityPrompts = new Set<ProximityPrompt>();
     static isInteractionEnabled = true;
+    private static activeTalks = 0;
 
     readonly choices = new Map<string, Dialogue<T>>();
     readonly finished = new Signal<() => void>();
@@ -654,21 +646,26 @@ export class Dialogue<T extends NPC = NPC> {
         const dialogues = this.extractDialogue();
         const size = dialogues.size();
         let i = 0;
+        Dialogue.activeTalks++;
+        Dialogue.disableInteraction();
 
         /**
          * Advances to the next dialogue in the sequence or ends the dialogue if complete.
          * @returns True if the dialogue sequence is complete, false otherwise.
          */
         const nextDialogue = () => {
+            if (i > size) return true;
             const current = dialogues[i];
             const currentIndex = ++i;
             if (currentIndex > size) {
+                if (--Dialogue.activeTalks === 0) Dialogue.enableInteraction();
                 this.finished.fire();
-                Dialogue.enableInteraction();
                 return true;
             }
             const talkingModel = current.npc.model;
-            Dialogue.disableInteraction();
+            task.delay(current.text.size() / 11 + 1, () => {
+                if (i === currentIndex) nextDialogue();
+            });
             if (talkingModel === undefined) {
                 Packets.npcMessage.toAllClients(current.text, currentIndex, size, true, Workspace);
             } else {
@@ -679,7 +676,6 @@ export class Dialogue<T extends NPC = NPC> {
                     return false;
                 }
 
-                let playersPrompted = 0;
                 const talkingPart = talkingModel.FindFirstChildOfClass("Humanoid")?.RootPart;
 
                 const sendInteraction = (player?: Player, character?: Model) => {
@@ -689,10 +685,6 @@ export class Dialogue<T extends NPC = NPC> {
                         requireInteraction !== false &&
                         rootPart !== undefined &&
                         rootPart.Position.sub(talkingPart.Position).Magnitude < 60;
-
-                    if (isPrompt === true) {
-                        ++playersPrompted;
-                    }
 
                     if (IS_EDIT) {
                         Packets.npcMessage.toAllClients(current.text, currentIndex, size, isPrompt, talkingModel);
@@ -708,10 +700,6 @@ export class Dialogue<T extends NPC = NPC> {
                         sendInteraction(player, player.Character);
                     }
                 }
-
-                task.delay(current.text.size() / 11 + 1, () => {
-                    if (i === currentIndex) nextDialogue();
-                });
             }
             return false;
         };

@@ -10,9 +10,7 @@ export = new Command(script.Name)
             Server.ChatHook.sendPrivateMessage(_o, `Quest with ID '${questId}' not found.`);
             return;
         }
-        quest.completed = false; // Reset quest completion status
         quest.complete();
-        Server.Quest.Quest.reachStages();
         Server.ChatHook.sendPrivateMessage(_o, `Quest '${questId}' marked as complete.`);
     })
     .setPermissionLevel(4);

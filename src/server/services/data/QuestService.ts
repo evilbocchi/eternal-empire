@@ -28,7 +28,6 @@ import ItemService from "server/services/item/ItemService";
 import ChatHookService from "server/services/permissions/ChatHookService";
 import eat from "shared/hamster/eat";
 import Item from "shared/item/Item";
-import Items from "shared/items/Items";
 import Packets from "shared/Packets";
 
 /**
@@ -66,35 +65,21 @@ export default class QuestService implements OnStart {
      * @returns True if successful, false otherwise.
      */
     takeQuestItem(item: Item, amount: number) {
-        if (item.isA("Unique")) throw `Cannot take unique item '${item.id}' as a quest item.`;
+        return this.takeQuestItems(new Map([[item, amount]]));
+    }
 
-        const currentAmount = this.dataService.empireData.items.inventory.get(item.id) ?? 0;
-        if (currentAmount < amount) return false;
-
-        this.dataService.empireData.items.inventory.set(item.id, currentAmount - amount);
-
-        this.chatHookService.sendServerMessage(`[-${amount} ${item.name}]`, "tag:hidden;color:255,170,255");
+    takeQuestItems(items: ReadonlyMap<Item, number>) {
+        if (!this.itemService.takeItems(items)) return false;
+        for (const [item, amount] of items) {
+            this.chatHookService.sendServerMessage(`[-${amount} ${item.name}]`, "tag:hidden;color:255,170,255");
+        }
         return true;
     }
 
     onStart() {
-        // Monitor quest stage changes
-        let lastStagesPerQuest = new Map<string, number>();
+        // The packet diffs the saved map, including entries removed by a reset.
         const cleanup = simpleInterval(() => {
-            const stagesPerQuest = this.dataService.empireData.quests;
-            let changed = false;
-            for (const [questId, stage] of stagesPerQuest) {
-                const last = lastStagesPerQuest.get(questId);
-                if (last !== stage) {
-                    changed = true;
-                    break;
-                }
-            }
-            if (!changed) {
-                return;
-            }
-            lastStagesPerQuest = table.clone(stagesPerQuest);
-            Packets.stagePerQuest.set(stagesPerQuest);
+            Packets.stagePerQuest.set(this.dataService.empireData.quests);
         }, 0.1);
         eat(cleanup);
     }

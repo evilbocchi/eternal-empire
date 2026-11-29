@@ -14,6 +14,7 @@ import { WAYPOINTS } from "shared/constants";
 import CurrencyBundle from "shared/currency/CurrencyBundle";
 import { RESET_LAYERS } from "shared/currency/mechanics/ResetLayer";
 import { eatSnapshot } from "shared/hamster/eat";
+import Item from "shared/item/Item";
 import SkillPod from "shared/items/0/millisecondless/SkillPod";
 import SlamoStatue from "shared/items/0/millisecondless/SlamoStatue";
 import Stone from "shared/items/0/millisecondless/Stone";
@@ -45,6 +46,10 @@ const slamoReceptionistToReveal = SlamoReceptionist.createPathfindingOperation(
 );
 
 const ring = WAYPOINTS.LudicrousEscapeSlamoReceptionistHiding.LudicrousEscapeRing;
+const statueMaterials = new Map<Item, number>([
+    [Wood, 5],
+    [Stone, 3],
+]);
 eatSnapshot(ring);
 const toggleRing = (enabled: boolean) => {
     for (const beam of ring.GetChildren()) if (beam.IsA("Beam")) beam.Enabled = enabled;
@@ -255,8 +260,7 @@ export = new Quest(script.Name)
                     }
                 });
                 const getStatueConn = getStatue.finished.connect(() => {
-                    Server.Quest.takeQuestItem(Wood, 5);
-                    Server.Quest.takeQuestItem(Stone, 3);
+                    if (!Server.Quest.takeQuestItems(statueMaterials)) return;
                     Server.Quest.giveQuestItem(SlamoStatue, 1);
                     checking.remove();
                     checking2.add();
@@ -288,6 +292,10 @@ export = new Quest(script.Name)
                     fetchBucketConn.disconnect();
                     checking3Conn.disconnect();
                     endingConn.disconnect();
+                    start.remove();
+                    checking.remove();
+                    checking2.remove();
+                    checking3.remove();
                 };
             }),
     )
@@ -310,19 +318,17 @@ export = new Quest(script.Name)
                     ).talk(false);
                 });
 
-                let statue: Model | undefined;
-
                 hint.add();
                 const poured = new Dialogue(EMPTY_NPC, "You pour the bucket on Simpul.");
-                Simpul.onInteract(() => poured.talk());
                 const simpulSad = new Dialogue(Simpul, "This can't be... No... NOO!!!");
                 let initiated = false;
                 const update = (placementId: string) => {
-                    statue = Server.Item.modelPerPlacementId.get(placementId);
                     task.wait(0.5);
+                    const statue = Server.Item.modelPerPlacementId.get(placementId);
                     if (statue === undefined || statue.Parent === undefined || initiated === true) return;
 
                     initiated = true;
+                    Simpul.onInteract(() => poured.talk());
                     const statueCFrame = statue.GetPivot();
 
                     Simpul.rootPart!.CFrame = statueCFrame.add(new Vector3(0, 100, 0));
@@ -399,6 +405,10 @@ export = new Quest(script.Name)
                     pouredConn.disconnect();
                     simpulSadConn.disconnect();
                     connection3.disconnect();
+                    hint.remove();
+                    initiated = true;
+                    Simpul.onInteract();
+                    toggleRing(false);
                 };
             }),
     )

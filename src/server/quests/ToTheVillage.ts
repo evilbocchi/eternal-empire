@@ -191,6 +191,7 @@ export = new Quest(script.Name)
                     stage.complete();
                 });
                 return () => {
+                    continuation.remove();
                     connection.disconnect();
                 };
             }),
@@ -220,6 +221,7 @@ export = new Quest(script.Name)
                 });
 
                 return () => {
+                    proximityPrompt.Enabled = false;
                     cleanup();
                 };
             }),
@@ -381,6 +383,7 @@ export = new Quest(script.Name)
                 });
 
                 return () => {
+                    Debris.AddItem(linkwayEffect, linkwayEffect.Lifetime.Max);
                     connection.disconnect();
                 };
             }),
@@ -400,23 +403,6 @@ export = new Quest(script.Name)
                     .monologue("To tell you the truth, I was exiled from Slamo Village for being too... different.")
                     .monologue("And now that I'm back... It's time to take my revenge.").root;
 
-                refugeeToEnteringSlamoVillage().onComplete(() => {
-                    continuation.talk();
-                });
-                task.wait(1);
-                new Dialogue(SlamoRefugee, "Finally! The linkway is repaired!").talk(false);
-                task.wait(7);
-                new Dialogue(SlamoRefugee, "After all these years, I can finally see home again.").talk(false);
-                task.wait(6);
-                new Dialogue(SlamoRefugee, "The village is right up ahead!").talk(false);
-                task.wait(6);
-                new Dialogue(SlamoRefugee, "It's just as I remembered it... Small, cozy, and full of life.").talk(
-                    false,
-                );
-
-                task.wait(10);
-                new Dialogue(SlamoRefugee, "...").talk(false);
-
                 const connection = continuation.finished.connect(() => {
                     SlamoRefugee.humanoid!.WalkSpeed = 30;
                     refugeeToEnteringPoliceStation(false).onComplete(() => {
@@ -425,8 +411,27 @@ export = new Quest(script.Name)
                         stage.complete();
                     });
                 });
+                let guiding = true;
+                refugeeToEnteringSlamoVillage().onComplete(() => {
+                    if (!guiding) return;
+                    guiding = false;
+                    continuation.talk();
+                });
+                const remarks: Array<[number, string]> = [
+                    [1, "Finally! The linkway is repaired!"],
+                    [8, "After all these years, I can finally see home again."],
+                    [14, "The village is right up ahead!"],
+                    [20, "It's just as I remembered it... Small, cozy, and full of life."],
+                    [30, "..."],
+                ];
+                for (const [delay, text] of remarks) {
+                    task.delay(delay, () => {
+                        if (guiding) new Dialogue(SlamoRefugee, text).talk(false);
+                    });
+                }
 
                 return () => {
+                    guiding = false;
                     connection.disconnect();
                 };
             }),
