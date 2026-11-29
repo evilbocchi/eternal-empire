@@ -24,7 +24,6 @@ import CurrencyService from "server/services/data/CurrencyService";
 import DataService from "server/services/data/DataService";
 import NamedUpgradeService from "server/services/data/NamedUpgradeService";
 import CurrencyBundle from "shared/currency/CurrencyBundle";
-import { CURRENCIES } from "shared/currency/CurrencyDetails";
 import CurrencyMap from "shared/currency/CurrencyMap";
 import { RESET_LAYERS } from "shared/currency/mechanics/ResetLayer";
 import Droplet from "shared/item/Droplet";
@@ -109,6 +108,13 @@ type PurchaseCandidate = {
     limitingCurrency?: Currency;
 };
 
+/** An upgrade a droplet can receive along a route, with the damage it deals (negative for healing). */
+type RouteUpgrade = {
+    info: UpgradeInfo;
+    itemId: string;
+    damage: number;
+};
+
 type UnobtainedItemEntry = {
     itemId: string;
     itemName: string;
@@ -133,6 +139,12 @@ const DEFER_FLOOR_SECONDS = 1;
 
 /** Relative revenue gain below which an item is not considered to increase revenue. */
 const REVENUE_GAIN_EPSILON = 1e-6;
+
+/** Revenue is recalculated until no currency changes by more than this fraction between iterations. */
+const REVENUE_CONVERGENCE_TOLERANCE = 0.01;
+
+/** Maximum number of revenue recalculations per step, in case balance-dependent formulas never settle. */
+const MAX_REVENUE_ITERATIONS = 8;
 
 /** The game allows at most this many limited chargers to boost a single generator. */
 const CHARGER_LIMIT = 2;
@@ -174,6 +186,16 @@ export default class ProgressionEstimationService {
 
     /** For each item ID, the items that require it as a crafting ingredient and the amount they require. */
     private readonly dependentsPerItem = new Map<string, Array<[Item, number]>>();
+
+    /**
+     * Sum of droplet values across every furnace/cauldron route from the last {@link calculateRevenue} call.
+     * Unlike revenue, which only counts the best route, this rises when any route improves, such as an upgrader
+     * that does not yet beat the cauldron route but will once combined with other upgraders.
+     */
+    private lastRoutePotential = new CurrencyBundle();
+
+    /** Cached number of `Laser` parts per item ID. */
+    private readonly laserCountPerItem = new Map<string, number>();
 
     private profilingStats: ProfilingStats = {
         calculateRevenueTime: 0,
@@ -221,6 +243,28 @@ export default class ProgressionEstimationService {
             }
             this.MODEL_PER_DROPLET.clear();
         };
+    }
+
+    /**
+     * Gets how many separate lasers an item's model has, assuming droplets are routed through all of them.
+     * Items without any `Laser` parts (e.g. those with custom triggers) count as a single upgrade.
+     *
+     * @param item The item to check.
+     */
+    getLaserCount(item: Item) {
+        const cached = this.laserCountPerItem.get(item.id);
+        if (cached !== undefined) return cached;
+
+        let count = 0;
+        const model = item.MODEL;
+        if (model !== undefined) {
+            for (const descendant of model.GetDescendants()) {
+                if (descendant.Name === "Laser" && descendant.IsA("BasePart")) count++;
+            }
+        }
+        count = math.max(count, 1);
+        this.laserCountPerItem.set(item.id, count);
+        return count;
     }
 
     /**
@@ -385,14 +429,61 @@ export default class ProgressionEstimationService {
     }
 
     /**
-     * Whether buying an item would make progress, either by unlocking other items or by increasing revenue.
+     * Whether any currency in `after` exceeds the same currency in `before`.
+     *
+     * @param before The baseline amounts.
+     * @param after The amounts to compare.
+     * @param tolerance Relative increase required to count as a gain.
+     */
+    private static hasGain(before: CurrencyBundle, after: CurrencyBundle, tolerance = REVENUE_GAIN_EPSILON) {
+        for (const [currency, amount] of after.amountPerCurrency) {
+            const previous = before.get(currency);
+            if (previous === undefined || previous.lessEquals(0)) {
+                if (amount.moreThan(0)) return true;
+                continue;
+            }
+            if (amount.moreThan(previous.mul(1 + tolerance))) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether an item has any trait that {@link calculateRevenue} reads. Items without one cannot change revenue.
+     *
+     * @param item The item to check.
+     */
+    private static affectsRevenue(item: Item) {
+        return (
+            item.id === AwesomeManumaticPurifier.id ||
+            item.findTrait("Dropper") !== undefined ||
+            item.findTrait("Upgrader") !== undefined ||
+            item.findTrait("Furnace") !== undefined ||
+            item.findTrait("Generator") !== undefined ||
+            item.findTrait("Charger") !== undefined ||
+            item.findTrait("Clicker") !== undefined ||
+            item.findTrait("UpgradeBoard") !== undefined ||
+            item.findTrait("Condenser") !== undefined ||
+            item.findTrait("Transformer") !== undefined
+        );
+    }
+
+    /**
+     * Whether buying an item would make progress, either by unlocking other items, increasing revenue,
+     * or improving any droplet route.
      *
      * @param item The item to check.
      * @param balance The balance to emulate for revenue calculations.
      * @param revenue Revenue with the current inventory at that balance.
+     * @param routePotential Route potential with the current inventory at that balance.
      */
-    private isUsefulPurchase(item: Item, balance: CurrencyBundle, revenue: CurrencyBundle) {
+    private isUsefulPurchase(
+        item: Item,
+        balance: CurrencyBundle,
+        revenue: CurrencyBundle,
+        routePotential: CurrencyBundle,
+    ) {
         if (this.unlocksProgress(item)) return true;
+        if (!ProgressionEstimationService.affectsRevenue(item)) return false;
 
         // Hypothetical upgrade boards buy named upgrades while calculating revenue, so restore them afterwards.
         const upgrades = this.namedUpgradeService.upgrades;
@@ -406,15 +497,10 @@ export default class ProgressionEstimationService {
             upgrades.set(upgradeId, amount);
         }
 
-        for (const [currency, amount] of newRevenue.amountPerCurrency) {
-            const previous = revenue.get(currency);
-            if (previous === undefined || previous.lessEquals(0)) {
-                if (amount.moreThan(0)) return true;
-                continue;
-            }
-            if (amount.moreThan(previous.mul(1 + REVENUE_GAIN_EPSILON))) return true;
-        }
-        return false;
+        return (
+            ProgressionEstimationService.hasGain(revenue, newRevenue) ||
+            ProgressionEstimationService.hasGain(routePotential, this.lastRoutePotential)
+        );
     }
 
     /**
@@ -424,13 +510,19 @@ export default class ProgressionEstimationService {
      * @param candidates Purchase candidates sorted by time to obtain.
      * @param balance The balance to emulate for revenue calculations.
      * @param revenue Revenue with the current inventory at that balance.
+     * @param routePotential Route potential with the current inventory at that balance.
      */
-    private choosePurchase(candidates: PurchaseCandidate[], balance: CurrencyBundle, revenue: CurrencyBundle) {
+    private choosePurchase(
+        candidates: PurchaseCandidate[],
+        balance: CurrencyBundle,
+        revenue: CurrencyBundle,
+        routePotential: CurrencyBundle,
+    ) {
         const cheapest = candidates[0];
         if (cheapest === undefined) return undefined;
 
         for (const candidate of candidates) {
-            if (!this.isUsefulPurchase(candidate.item, balance, revenue)) continue;
+            if (!this.isUsefulPurchase(candidate.item, balance, revenue, routePotential)) continue;
             if (candidate === cheapest) return candidate;
 
             const deferLimit = OnoeNum.max(candidate.timeToObtain.mul(DEFER_RATIO), new OnoeNum(DEFER_FLOOR_SECONDS));
@@ -446,9 +538,23 @@ export default class ProgressionEstimationService {
      */
     getNextItem(previousRevenue: CurrencyBundle): ItemProgressionStats {
         const startTime = os.clock();
-        const balance = previousRevenue.mulConstant(BALANCE_WINDOW_SECONDS);
-        const revenue = this.calculateRevenue(balance, this.inventory);
-        const chosen = this.choosePurchase(this.getPurchaseCandidates(revenue), balance, revenue);
+
+        // Revenue depends on balance through formulas and reset rewards, and the balance is BALANCE_WINDOW_SECONDS
+        // of revenue. Iterate towards that fixed point so a purchase's effect is not lagged across later steps.
+        let balance = previousRevenue.mulConstant(BALANCE_WINDOW_SECONDS);
+        let revenue = this.calculateRevenue(balance, this.inventory);
+        for (let i = 1; i < MAX_REVENUE_ITERATIONS; i++) {
+            const nextBalance = revenue.mulConstant(BALANCE_WINDOW_SECONDS);
+            const nextRevenue = this.calculateRevenue(nextBalance, this.inventory);
+            const settled =
+                !ProgressionEstimationService.hasGain(revenue, nextRevenue, REVENUE_CONVERGENCE_TOLERANCE) &&
+                !ProgressionEstimationService.hasGain(nextRevenue, revenue, REVENUE_CONVERGENCE_TOLERANCE);
+            balance = nextBalance;
+            revenue = nextRevenue;
+            if (settled) break;
+        }
+        const routePotential = this.lastRoutePotential;
+        const chosen = this.choosePurchase(this.getPurchaseCandidates(revenue), balance, revenue, routePotential);
 
         this.profilingStats.getNextItemTime += os.clock() - startTime;
         this.profilingStats.getNextItemCount++;
@@ -577,6 +683,132 @@ export default class ProgressionEstimationService {
     }
 
     /**
+     * Total healing provided by the healers in a route.
+     *
+     * @param upgrades The upgrades in the route.
+     */
+    private static getHealing(upgrades: RouteUpgrade[]) {
+        let healing = 0;
+        for (const upgrade of upgrades) {
+            if (upgrade.damage < 0) healing -= upgrade.damage;
+        }
+        return healing;
+    }
+
+    /**
+     * Compares two droplet values as the sum of log10 ratios across every currency in the reference.
+     * A currency dropping to zero counts as a large loss.
+     *
+     * @param value The value to score.
+     * @param reference The value to compare against.
+     */
+    private static getLogGain(value: CurrencyBundle, reference: CurrencyBundle) {
+        let gain = 0;
+        for (const [currency, referenceAmount] of reference.amountPerCurrency) {
+            const referenceLog = referenceAmount.log10()?.revert();
+            if (referenceLog === undefined) continue;
+            const amount = value.get(currency);
+            const valueLog = amount?.log10()?.revert();
+            gain += valueLog === undefined ? -1e6 : valueLog - referenceLog;
+        }
+        return gain;
+    }
+
+    /**
+     * Values a droplet route while accounting for droplet health. Healers are always used. Damaging upgraders are
+     * only used while they are worth more than the value lost to the health nerf, and never so many that the droplet
+     * is destroyed. Damagers are added in order of value gained per point of damage, choosing the best cutoff.
+     *
+     * The value of each damager is measured once per `gainsKey` and reused, since upgrader boosts are mostly
+     * multiplicative and so affect droplets carrying the same currencies alike.
+     *
+     * @param upgrades Every upgrade available to the route.
+     * @param startingHealth The droplet's starting health.
+     * @param evaluate Values the droplet with the given upgrades at the given health.
+     * @param gainsCache Per-instance log10 gain of each damager item, keyed by `gainsKey`.
+     * @param gainsKey Identifies routes and droplets whose damager gains can be shared.
+     */
+    private evaluateWithBestDamagers(
+        upgrades: RouteUpgrade[],
+        startingHealth: number,
+        evaluate: (upgrades: RouteUpgrade[], health: number) => CurrencyBundle,
+        gainsCache: Map<string, Map<string, number>>,
+        gainsKey: string,
+    ) {
+        const maxHealth = startingHealth + ProgressionEstimationService.getHealing(upgrades);
+        let totalDamage = 0;
+        const instancesPerDamager = new Map<string, RouteUpgrade[]>();
+        const safeUpgrades = new Array<RouteUpgrade>();
+        for (const upgrade of upgrades) {
+            if (upgrade.damage <= 0) {
+                safeUpgrades.push(upgrade);
+                continue;
+            }
+            totalDamage += upgrade.damage;
+            let instances = instancesPerDamager.get(upgrade.itemId);
+            if (instances === undefined) {
+                instances = [];
+                instancesPerDamager.set(upgrade.itemId, instances);
+            }
+            instances.push(upgrade);
+        }
+
+        // Without a health nerf, every upgrade can be used.
+        if (maxHealth - totalDamage >= 100) return evaluate(upgrades, maxHealth - totalDamage);
+
+        // Estimate how much each damaging instance is worth, ignoring health.
+        let gains = gainsCache.get(gainsKey);
+        if (gains === undefined) {
+            gains = new Map();
+            const reference = evaluate(upgrades, 100);
+            for (const [damagerId, instances] of instancesPerDamager) {
+                const without = new Array<RouteUpgrade>();
+                for (const upgrade of upgrades) {
+                    if (upgrade.itemId !== damagerId) without.push(upgrade);
+                }
+                const loss = ProgressionEstimationService.getLogGain(evaluate(without, 100), reference);
+                gains.set(damagerId, -loss / instances.size());
+            }
+            gainsCache.set(gainsKey, gains);
+        }
+
+        const ranked = new Array<{ upgrade: RouteUpgrade; gain: number; efficiency: number }>();
+        for (const [damagerId, instances] of instancesPerDamager) {
+            const gain = gains.get(damagerId) ?? 0;
+            if (gain <= 0) continue;
+            for (const upgrade of instances) {
+                ranked.push({ upgrade, gain, efficiency: gain / upgrade.damage });
+            }
+        }
+        ranked.sort((a, b) => a.efficiency > b.efficiency);
+
+        // Pick how many of the best damagers to use, trading their gains against the health nerf.
+        let bestCount = 0;
+        let bestScore = maxHealth >= 100 ? 0 : math.log10(maxHealth / 100);
+        let gainSoFar = 0;
+        let health = maxHealth;
+        for (let i = 0; i < ranked.size(); i++) {
+            const entry = ranked[i];
+            health -= entry.upgrade.damage;
+            if (health <= 0) break;
+            gainSoFar += entry.gain;
+            const score = gainSoFar + (health >= 100 ? 0 : math.log10(health / 100));
+            if (score > bestScore) {
+                bestScore = score;
+                bestCount = i + 1;
+            }
+        }
+
+        const chosen = [...safeUpgrades];
+        let chosenHealth = maxHealth;
+        for (let i = 0; i < bestCount; i++) {
+            chosen.push(ranked[i].upgrade);
+            chosenHealth -= ranked[i].upgrade.damage;
+        }
+        return evaluate(chosen, chosenHealth);
+    }
+
+    /**
      * Calculates the revenue generated by itemsToUse if optimally used.
      * Simulates droplet upgrades, generators, furnaces, and reset layers.
      * @param balance The balance to emulate for calculations.
@@ -588,17 +820,14 @@ export default class ProgressionEstimationService {
 
         const droplets = new Map<Droplet, number>();
         /** Upgrades a droplet can receive without becoming a sky droplet. */
-        const regularUpgrades = new Array<UpgradeInfo>();
+        const regularUpgrades = new Array<RouteUpgrade>();
         /** Every upgrade, including sky upgraders that turn the droplet into a sky droplet. */
-        const allUpgrades = new Array<UpgradeInfo>();
+        const allUpgrades = new Array<RouteUpgrade>();
         let hasSkyUpgrader = false;
-        const damagePerCurrency = new Map<Currency, number>();
         const furnacePerCurrency = new Map<Currency, Furnace>();
         const cauldronPerCurrency = new Map<Currency, Furnace>();
         const condension = new CurrencyBundle();
         const namedUpgrades = new Array<string>();
-
-        const currencies = new Set<Currency>();
 
         let generatorRevenue = new CurrencyBundle();
         if ((itemsToUse.get(AwesomeManumaticPurifier.id) ?? 0) > 0) {
@@ -610,11 +839,6 @@ export default class ProgressionEstimationService {
         const limitedChargersPerCurrency = new Map<Currency, Charger[]>();
         /** Chargers that ignore the limit and always apply, per currency. */
         const supplementaryChargersPerCurrency = new Map<Currency, Set<Charger>>();
-
-        for (const currency of CURRENCIES) {
-            currencies.add(currency);
-            damagePerCurrency.set(currency, 0);
-        }
 
         // first check
         const firstLoopStart = os.clock();
@@ -639,21 +863,21 @@ export default class ProgressionEstimationService {
                 }
             }
 
-            const damager = item.findTrait("Damager");
             const upgrader = item.findTrait("Upgrader");
-
-            if (damager !== undefined) {
-                const damage = damager.damage * amount;
-                for (const currency of upgrader?.getCurrencies() ?? currencies) {
-                    damagePerCurrency.set(currency, damagePerCurrency.get(currency)! + damage);
-                }
-            }
-
             if (upgrader !== undefined) {
-                for (let i = 0; i < amount; i++) {
-                    const upgrade: UpgradeInfo = {
-                        model: Workspace,
-                        boost: upgrader,
+                // Damage (or healing, if negative) is dealt every time the droplet is upgraded, i.e. once per laser.
+                const damage = item.findTrait("Damager")?.damage ?? 0;
+                // In-game, upgrades are keyed per placement and laser, so every laser of every copy compounds,
+                // except for non-stacking upgraders which are keyed by item and apply only once.
+                const upgradeCount = upgrader.isStacks === false ? 1 : amount * this.getLaserCount(item);
+                for (let i = 0; i < upgradeCount; i++) {
+                    const upgrade: RouteUpgrade = {
+                        info: {
+                            model: Workspace,
+                            boost: upgrader,
+                        },
+                        itemId,
+                        damage,
                     };
                     allUpgrades.push(upgrade);
                     if (upgrader.sky === true) {
@@ -764,35 +988,38 @@ export default class ProgressionEstimationService {
         this.profilingStats.calcRevSecondLoopTime += os.clock() - secondLoopStart;
 
         let revenue = new CurrencyBundle();
+        let routePotential = new CurrencyBundle();
 
         // calculate droplets and its upgrades
         const dropletLoopStart = os.clock();
-        const setUpgradesStart = os.clock();
-        const toUpgradeMap = (list: UpgradeInfo[]) => {
-            const map = new Map<string, UpgradeInfo>();
-            for (let i = 0; i < list.size(); i++) {
-                map.set(tostring(i), list[i]);
-            }
-            return map;
-        };
-        const regularUpgradeMap = toUpgradeMap(regularUpgrades);
-        const allUpgradeMap = toUpgradeMap(allUpgrades);
-        this.profilingStats.dropletSetUpgradesTime += os.clock() - setUpgradesStart;
+        const regularHealing = ProgressionEstimationService.getHealing(regularUpgrades);
+        const damagerGainsCache = new Map<string, Map<string, number>>();
 
         for (const [droplet, dropRate] of droplets) {
             const getInstanceStart = os.clock();
             const dropletModel = this.MODEL_PER_DROPLET.get(droplet)!;
             const instanceInfo = getAllInstanceInfo(dropletModel);
-            instanceInfo.health = 100; // override health check to make our own damage calculations
             this.profilingStats.dropletGetInstanceInfoTime += os.clock() - getInstanceStart;
 
             /**
-             * Values the droplet when routed through the best furnace or cauldron for each currency.
-             * Cauldrons ignore upgraders unless the droplet is a sky droplet, and sky droplets are nerfed in applyFinal.
+             * Values the droplet when routed through the given upgrades into the best furnace or cauldron for each
+             * currency. Cauldrons ignore upgraders unless the droplet is a sky droplet, and sky droplets are nerfed in
+             * applyFinal. Returns an empty bundle if the droplet would be destroyed.
              */
-            const evaluateRoute = (upgradeMap: Map<string, UpgradeInfo>, sky: boolean, isCauldron: boolean) => {
+            const evaluateRoute = (upgrades: RouteUpgrade[], sky: boolean, isCauldron: boolean, health: number) => {
+                if (health <= 0) return new CurrencyBundle();
+
+                const setUpgradesStart = os.clock();
+                const upgradeMap = new Map<string, UpgradeInfo>();
+                for (let i = 0; i < upgrades.size(); i++) {
+                    upgradeMap.set(tostring(i), upgrades[i].info);
+                }
                 instanceInfo.upgrades = upgradeMap;
                 instanceInfo.sky = sky ? true : undefined;
+                instanceInfo.health = health;
+                this.profilingStats.dropletSetUpgradesTime += os.clock() - setUpgradesStart;
+
+                const calcValueStart = os.clock();
                 const result = this.revenueService.calculateDropletValue(dropletModel);
                 if (isCauldron) result.markAsCauldron();
                 result.applySource();
@@ -805,19 +1032,40 @@ export default class ProgressionEstimationService {
                     }
                 }
                 result.applyFinal();
-                return result.coalesce();
+                const value = result.coalesce();
+                this.profilingStats.dropletCalculateValueTime += os.clock() - calcValueStart;
+                return value;
             };
 
-            const calcValueStart = os.clock();
+            const dropletCurrencies = new Array<string>();
+            for (const [currency] of droplet.value.amountPerCurrency) {
+                dropletCurrencies.push(currency);
+            }
+            dropletCurrencies.sort();
+            const currencySignature = dropletCurrencies.join(",");
+
+            // Both sky routes share the same upgrades, so they share damager gains too.
+            const evaluateUpgradedRoute = (upgrades: RouteUpgrade[], sky: boolean, isCauldron: boolean) =>
+                this.evaluateWithBestDamagers(
+                    upgrades,
+                    droplet.health,
+                    (chosen, health) => evaluateRoute(chosen, sky, isCauldron, health),
+                    damagerGainsCache,
+                    `${sky}|${currencySignature}`,
+                );
+
+            // Healers still heal droplets headed into a cauldron even though their boosts are ignored.
             const routes = [
-                evaluateRoute(regularUpgradeMap, false, false),
-                evaluateRoute(regularUpgradeMap, false, true),
+                evaluateUpgradedRoute(regularUpgrades, false, false),
+                evaluateRoute([], false, true, droplet.health + regularHealing),
             ];
             if (hasSkyUpgrader) {
-                routes.push(evaluateRoute(allUpgradeMap, true, false), evaluateRoute(allUpgradeMap, true, true));
+                routes.push(
+                    evaluateUpgradedRoute(allUpgrades, true, false),
+                    evaluateUpgradedRoute(allUpgrades, true, true),
+                );
             }
             instanceInfo.sky = undefined;
-            this.profilingStats.dropletCalculateValueTime += os.clock() - calcValueStart;
 
             const applyFurnacesStart = os.clock();
             const value = new CurrencyBundle();
@@ -832,6 +1080,9 @@ export default class ProgressionEstimationService {
             this.profilingStats.dropletApplyFurnacesTime += os.clock() - applyFurnacesStart;
 
             revenue = revenue.add(value.div(condension).mulConstant(dropRate));
+            for (const route of routes) {
+                routePotential = routePotential.add(route.div(condension).mulConstant(dropRate));
+            }
         }
         this.profilingStats.calcRevDropletLoopTime += os.clock() - dropletLoopStart;
         const chargerStart = os.clock();
@@ -865,6 +1116,7 @@ export default class ProgressionEstimationService {
 
         this.profilingStats.calculateRevenueTime += os.clock() - startTime;
         this.profilingStats.calculateRevenueCount++;
+        this.lastRoutePotential = routePotential;
         return revenue;
     }
 
