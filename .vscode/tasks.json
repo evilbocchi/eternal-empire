@@ -3,7 +3,6 @@
     "tasks": [
         {
             "label": "bun: dev",
-            "dependsOn": "bun: install",
             "dependsOrder": "sequence",
             "type": "shell",
             "command": "bun run dev",
@@ -40,10 +39,9 @@
         },
         {
             "label": "bun: plugin dev",
-            "dependsOn": "bun: install",
             "dependsOrder": "sequence",
             "type": "shell",
-            "command": "mise exec -- bun run dev:plugin",
+            "command": "bun run dev:plugin",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": {
