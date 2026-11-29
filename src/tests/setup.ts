@@ -1,23 +1,10 @@
-import { infoPerInstance, setInfoPerInstanceMap } from "@antivivi/vrldk";
 import { beforeAll, beforeEach, expect, jest } from "@rbxts/jest-globals";
 import { OnoeNum } from "@rbxts/serikanum";
-import { Workspace } from "@rbxts/services";
 import { Server } from "shared/api/APIExpose";
 import manuallyIgniteFlamework from "shared/hamster/manuallyIgniteFlamework";
 import Sandbox from "shared/Sandbox";
 
 declare global {
-    interface _G {
-        /**
-         * To cut on test startup time, we only want to start up the game context once per test run.
-         * We store the game context here to reuse between test suites.
-         */
-        testGameContext?: {
-            server: Server;
-            infoPerInstance: Map<Instance, InstanceInfo>;
-        };
-    }
-
     /**
      * A standard response structure for API calls.
      */
@@ -115,13 +102,6 @@ jest.spyOn(jest.globalEnv, "print").mockImplementation((...args: unknown[]) => {
 });
 
 beforeEach(() => {
-    const existingNpcFolder = Workspace.FindFirstChild("NPCs") as Folder | undefined;
-    if (existingNpcFolder === undefined) {
-        const npcFolder = new Folder();
-        npcFolder.Name = "NPCs";
-        npcFolder.Parent = Workspace;
-    }
-
     // The sandbox has items placed around y=0 by default, so to avoid interference
     // we relocate baseplate to somewhere far below the sandbox items.
     if (Sandbox.baseplate && Sandbox.baseplateBounds) {
@@ -130,21 +110,8 @@ beforeEach(() => {
     }
 });
 
-beforeAll(async () => {
-    if (_G.testGameContext) {
-        // Recover from previous suite
-        for (const [key, value] of pairs(_G.testGameContext.server)) {
-            (Server as unknown as { [key: string]: unknown })[key] = value;
-        }
-        setInfoPerInstanceMap(_G.testGameContext.infoPerInstance);
-    } else {
-        // Start game
-        manuallyIgniteFlamework();
-        _G.testGameContext = {
-            server: Server,
-            infoPerInstance: infoPerInstance,
-        };
-    }
-
+beforeAll(() => {
+    Sandbox.synthesise();
+    manuallyIgniteFlamework();
     Server.Data.softWipe();
-});
+}, 30_000);

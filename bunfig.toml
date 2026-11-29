@@ -1,0 +1,5 @@
+[test]
+preload = ["./test/bun/preload.ts"]
+coverageReporter = ["lcov"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["test/bun/**", "src/tests/**"]
