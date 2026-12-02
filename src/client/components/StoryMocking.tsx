@@ -435,13 +435,13 @@ class StoryMocking {
         RightFootAttachment.Position = new Vector3(0, -1, 0);
         RightFootAttachment.Parent = RightLeg;
 
-        const Humanoid = new Humanoid();
+        const Humanoid = new Instance("Humanoid");
         Humanoid.Parent = Rig;
 
-        const Animator = new Animator();
+        const Animator = new Instance("Animator");
         Animator.Parent = Humanoid;
 
-        const HumanoidDescription = new HumanoidDescription();
+        const HumanoidDescription = new Instance("HumanoidDescription");
         HumanoidDescription.BodyTypeScale = 0;
         HumanoidDescription.Face = 144075659;
         HumanoidDescription.HeadColor = Color3.fromRGB(215, 197, 154);
@@ -456,31 +456,31 @@ class StoryMocking {
         HumanoidDescription.TorsoColor = Color3.fromRGB(0, 0, 255);
         HumanoidDescription.Parent = Humanoid;
 
-        const BodyPartDescription = new BodyPartDescription();
+        const BodyPartDescription = new Instance("BodyPartDescription");
         BodyPartDescription.Color = Color3.fromRGB(215, 197, 154);
         BodyPartDescription.Parent = HumanoidDescription;
 
-        const LeftArmPartDescription = new BodyPartDescription();
+        const LeftArmPartDescription = new Instance("BodyPartDescription");
         LeftArmPartDescription.BodyPart = Enum.BodyPart.LeftArm;
         LeftArmPartDescription.Color = Color3.fromRGB(161, 196, 140);
         LeftArmPartDescription.Parent = HumanoidDescription;
 
-        const RightArmPartDescription = new BodyPartDescription();
+        const RightArmPartDescription = new Instance("BodyPartDescription");
         RightArmPartDescription.BodyPart = Enum.BodyPart.RightArm;
         RightArmPartDescription.Color = Color3.fromRGB(161, 196, 140);
         RightArmPartDescription.Parent = HumanoidDescription;
 
-        const TorsoPartDescription = new BodyPartDescription();
+        const TorsoPartDescription = new Instance("BodyPartDescription");
         TorsoPartDescription.BodyPart = Enum.BodyPart.Torso;
         TorsoPartDescription.Color = Color3.fromRGB(0, 0, 255);
         TorsoPartDescription.Parent = HumanoidDescription;
 
-        const LeftLegPartDescription = new BodyPartDescription();
+        const LeftLegPartDescription = new Instance("BodyPartDescription");
         LeftLegPartDescription.BodyPart = Enum.BodyPart.LeftLeg;
         LeftLegPartDescription.Color = Color3.fromRGB(110, 153, 202);
         LeftLegPartDescription.Parent = HumanoidDescription;
 
-        const RightLegPartDescription = new BodyPartDescription();
+        const RightLegPartDescription = new Instance("BodyPartDescription");
         RightLegPartDescription.BodyPart = Enum.BodyPart.RightLeg;
         RightLegPartDescription.Color = Color3.fromRGB(110, 153, 202);
         RightLegPartDescription.Parent = HumanoidDescription;
@@ -507,12 +507,12 @@ class StoryMocking {
         RootJoint.Part1 = Torso;
         RootJoint.Parent = HumanoidRootPart;
 
-        const Shirt = new Shirt();
+        const Shirt = new Instance("Shirt");
         Shirt.Name = "Shirt";
         Shirt.ShirtTemplate = "http://www.roblox.com/asset/?id=6273011603";
         Shirt.Parent = Rig;
 
-        const BodyColors = new BodyColors();
+        const BodyColors = new Instance("BodyColors");
         BodyColors.HeadColor = new BrickColor("Brick yellow");
         BodyColors.HeadColor3 = Color3.fromRGB(215, 197, 154);
         BodyColors.LeftArmColor = new BrickColor("Medium green");

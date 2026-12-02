@@ -5,6 +5,7 @@
     "type": "module",
     "scripts": {
         "test": "bun test",
+        "typecheck": "tsc --noEmit",
         "lint": "oxlint",
         "format": "bun fmt",
         "asset-sync": "rbxts-asset-sync --log-level=warn --output=src/shared/asset/AssetMap.ts",
