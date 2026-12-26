@@ -50,12 +50,19 @@ describe("npc interaction gating", () => {
     });
 
     it("finishes a dialogue only once even if Next is pressed after it ends", () => {
+        // Only a client can send the packet, so call the handler the server registers for it.
+        let pressNext: (() => boolean) | undefined;
+        jest.spyOn(Packets.nextDialogue, "fromClient").mockImplementation((...received: unknown[]) => {
+            pressNext = received[1] as () => boolean;
+        });
+
         const dialogue = new Dialogue(npc, "Done");
         let completions = 0;
         dialogue.finished.connect(() => completions++);
         dialogue.talk();
-        expect(Packets.nextDialogue.toServer()).toBe(true);
-        expect(Packets.nextDialogue.toServer()).toBe(true);
+        expect(pressNext).toBeDefined();
+        expect(pressNext!()).toBe(true);
+        expect(pressNext!()).toBe(true);
         expect(completions).toBe(1);
     });
 

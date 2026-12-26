@@ -181,6 +181,9 @@ export default class ProgressionEstimationService {
     readonly inventory: Map<string, number>;
     readonly bought: Map<string, number>;
 
+    /** Clock used for profiling. Replaceable, since `os.clock` does not follow real time in r-engine. */
+    clock = () => os.clock();
+
     /** IDs of items that act as shops for at least one other item. */
     private readonly shopIds = new Set<string>();
 
@@ -537,7 +540,7 @@ export default class ProgressionEstimationService {
      * @param previousRevenue Revenue from the previous step, used to emulate the player's balance.
      */
     getNextItem(previousRevenue: CurrencyBundle): ItemProgressionStats {
-        const startTime = os.clock();
+        const startTime = this.clock();
 
         // Revenue depends on balance through formulas and reset rewards, and the balance is BALANCE_WINDOW_SECONDS
         // of revenue. Iterate towards that fixed point so a purchase's effect is not lagged across later steps.
@@ -556,7 +559,7 @@ export default class ProgressionEstimationService {
         const routePotential = this.lastRoutePotential;
         const chosen = this.choosePurchase(this.getPurchaseCandidates(revenue), balance, revenue, routePotential);
 
-        this.profilingStats.getNextItemTime += os.clock() - startTime;
+        this.profilingStats.getNextItemTime += this.clock() - startTime;
         this.profilingStats.getNextItemCount++;
         return {
             revenue,
@@ -815,9 +818,11 @@ export default class ProgressionEstimationService {
      * @param itemsToUse Map of item IDs to their amounts to consider for revenue.
      */
     calculateRevenue(balance: CurrencyBundle, itemsToUse: Map<string, number>): CurrencyBundle {
-        const startTime = os.clock();
+        const startTime = this.clock();
         this.currencyService.setAll(balance.amountPerCurrency);
 
+        // Iterate through Droplet.DROPLETS instead of this map. Luau orders object keys by memory address, which would
+        // make the estimate change whenever unrelated code does.
         const droplets = new Map<Droplet, number>();
         /** Upgrades a droplet can receive without becoming a sky droplet. */
         const regularUpgrades = new Array<RouteUpgrade>();
@@ -838,10 +843,10 @@ export default class ProgressionEstimationService {
         /** Every placeable copy of a limited charger, per currency. Only the best {@link CHARGER_LIMIT} apply. */
         const limitedChargersPerCurrency = new Map<Currency, Charger[]>();
         /** Chargers that ignore the limit and always apply, per currency. */
-        const supplementaryChargersPerCurrency = new Map<Currency, Set<Charger>>();
+        const supplementaryChargersPerCurrency = new Map<Currency, Charger[]>();
 
         // first check
-        const firstLoopStart = os.clock();
+        const firstLoopStart = this.clock();
         for (const [itemId, amount] of itemsToUse) {
             if (amount <= 0) continue;
             const item = Items.getItem(itemId);
@@ -918,10 +923,10 @@ export default class ProgressionEstimationService {
                     if (charger.ignoreLimit) {
                         let supplementary = supplementaryChargersPerCurrency.get(currency);
                         if (supplementary === undefined) {
-                            supplementary = new Set();
+                            supplementary = [];
                             supplementaryChargersPerCurrency.set(currency, supplementary);
                         }
-                        supplementary.add(charger);
+                        supplementary.push(charger);
                         continue;
                     }
 
@@ -961,11 +966,11 @@ export default class ProgressionEstimationService {
                 }
             }
         }
-        this.profilingStats.calcRevFirstLoopTime += os.clock() - firstLoopStart;
+        this.profilingStats.calcRevFirstLoopTime += this.clock() - firstLoopStart;
         this.maxUpgradeBoard(namedUpgrades);
 
         // second check
-        const secondLoopStart = os.clock();
+        const secondLoopStart = this.clock();
         for (const [itemId, amount] of itemsToUse) {
             if (amount <= 0) continue;
             const item = Items.getItem(itemId);
@@ -973,7 +978,9 @@ export default class ProgressionEstimationService {
 
             const transformer = item.findTrait("Transformer");
             if (transformer !== undefined) {
-                for (const [droplet, dropRate] of droplets) {
+                for (const droplet of Droplet.DROPLETS) {
+                    const dropRate = droplets.get(droplet);
+                    if (dropRate === undefined) continue;
                     const result = transformer.getResult(droplet);
                     if (result === undefined || result === droplet) continue;
                     if (result.value.canAfford(droplet.value.amountPerCurrency)) {
@@ -985,21 +992,23 @@ export default class ProgressionEstimationService {
                 }
             }
         }
-        this.profilingStats.calcRevSecondLoopTime += os.clock() - secondLoopStart;
+        this.profilingStats.calcRevSecondLoopTime += this.clock() - secondLoopStart;
 
         let revenue = new CurrencyBundle();
         let routePotential = new CurrencyBundle();
 
         // calculate droplets and its upgrades
-        const dropletLoopStart = os.clock();
+        const dropletLoopStart = this.clock();
         const regularHealing = ProgressionEstimationService.getHealing(regularUpgrades);
         const damagerGainsCache = new Map<string, Map<string, number>>();
 
-        for (const [droplet, dropRate] of droplets) {
-            const getInstanceStart = os.clock();
+        for (const droplet of Droplet.DROPLETS) {
+            const dropRate = droplets.get(droplet);
+            if (dropRate === undefined) continue;
+            const getInstanceStart = this.clock();
             const dropletModel = this.MODEL_PER_DROPLET.get(droplet)!;
             const instanceInfo = getAllInstanceInfo(dropletModel);
-            this.profilingStats.dropletGetInstanceInfoTime += os.clock() - getInstanceStart;
+            this.profilingStats.dropletGetInstanceInfoTime += this.clock() - getInstanceStart;
 
             /**
              * Values the droplet when routed through the given upgrades into the best furnace or cauldron for each
@@ -1009,7 +1018,7 @@ export default class ProgressionEstimationService {
             const evaluateRoute = (upgrades: RouteUpgrade[], sky: boolean, isCauldron: boolean, health: number) => {
                 if (health <= 0) return new CurrencyBundle();
 
-                const setUpgradesStart = os.clock();
+                const setUpgradesStart = this.clock();
                 const upgradeMap = new Map<string, UpgradeInfo>();
                 for (let i = 0; i < upgrades.size(); i++) {
                     upgradeMap.set(tostring(i), upgrades[i].info);
@@ -1017,9 +1026,9 @@ export default class ProgressionEstimationService {
                 instanceInfo.upgrades = upgradeMap;
                 instanceInfo.sky = sky ? true : undefined;
                 instanceInfo.health = health;
-                this.profilingStats.dropletSetUpgradesTime += os.clock() - setUpgradesStart;
+                this.profilingStats.dropletSetUpgradesTime += this.clock() - setUpgradesStart;
 
-                const calcValueStart = os.clock();
+                const calcValueStart = this.clock();
                 const result = this.revenueService.calculateDropletValue(dropletModel);
                 if (isCauldron) result.markAsCauldron();
                 result.applySource();
@@ -1033,7 +1042,7 @@ export default class ProgressionEstimationService {
                 }
                 result.applyFinal();
                 const value = result.coalesce();
-                this.profilingStats.dropletCalculateValueTime += os.clock() - calcValueStart;
+                this.profilingStats.dropletCalculateValueTime += this.clock() - calcValueStart;
                 return value;
             };
 
@@ -1067,7 +1076,7 @@ export default class ProgressionEstimationService {
             }
             instanceInfo.sky = undefined;
 
-            const applyFurnacesStart = os.clock();
+            const applyFurnacesStart = this.clock();
             const value = new CurrencyBundle();
             for (const route of routes) {
                 for (const [currency, amount] of route.amountPerCurrency) {
@@ -1077,15 +1086,15 @@ export default class ProgressionEstimationService {
                     }
                 }
             }
-            this.profilingStats.dropletApplyFurnacesTime += os.clock() - applyFurnacesStart;
+            this.profilingStats.dropletApplyFurnacesTime += this.clock() - applyFurnacesStart;
 
             revenue = revenue.add(value.div(condension).mulConstant(dropRate));
             for (const route of routes) {
                 routePotential = routePotential.add(route.div(condension).mulConstant(dropRate));
             }
         }
-        this.profilingStats.calcRevDropletLoopTime += os.clock() - dropletLoopStart;
-        const chargerStart = os.clock();
+        this.profilingStats.calcRevDropletLoopTime += this.clock() - dropletLoopStart;
+        const chargerStart = this.clock();
         for (let [currency, amount] of generatorRevenue.amountPerCurrency) {
             const chargers = limitedChargersPerCurrency.get(currency);
             if (chargers !== undefined) {
@@ -1102,19 +1111,19 @@ export default class ProgressionEstimationService {
             }
             generatorRevenue.set(currency, amount);
         }
-        this.profilingStats.calcRevChargerTime += os.clock() - chargerStart;
+        this.profilingStats.calcRevChargerTime += this.clock() - chargerStart;
         revenue = revenue.add(generatorRevenue);
 
         // lastly, account for reset layer gains
-        const otherStart = os.clock();
+        const otherStart = this.clock();
         for (const [_, resetLayer] of pairs(RESET_LAYERS)) {
             const reward = this.resetService.getResetReward(resetLayer);
             if (reward === undefined) continue;
             revenue = revenue.add(reward.divConstant(BALANCE_WINDOW_SECONDS));
         }
-        this.profilingStats.calcRevOtherTime += os.clock() - otherStart;
+        this.profilingStats.calcRevOtherTime += this.clock() - otherStart;
 
-        this.profilingStats.calculateRevenueTime += os.clock() - startTime;
+        this.profilingStats.calculateRevenueTime += this.clock() - startTime;
         this.profilingStats.calculateRevenueCount++;
         this.lastRoutePotential = routePotential;
         return revenue;
@@ -1155,7 +1164,7 @@ export default class ProgressionEstimationService {
             dropletApplyFurnacesTime: 0,
         };
 
-        const startClock = os.clock();
+        const startClock = this.clock();
         const { progression, unobtained } = this.getProgression();
 
         const entries = new Array<ProgressionReportEntry>();
@@ -1233,7 +1242,7 @@ export default class ProgressionEstimationService {
         const totalSimulatedTime = runningSimulatedTime;
         const averageTime = itemCount > 0 ? totalSimulatedTime.div(itemCount) : new OnoeNum(0);
 
-        const dtInner = math.floor((os.clock() - startClock) * 100) / 100;
+        const dtInner = math.floor((this.clock() - startClock) * 100) / 100;
 
         longestTracker.sort((a, b) => a.time.moreThan(b.time));
         const topLongest = new Array<{

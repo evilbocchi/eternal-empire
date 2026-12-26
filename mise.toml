@@ -3,6 +3,8 @@
 "github:lune-org/lune" = "0.11.1"
 bun = "latest"
 lefthook = "latest"
+"github:Anime-Vanguards/r-engine" = "0.37.0"
+node = "26"
 
 [hooks]
 postinstall = ["bun install --frozen-lockfile", "lefthook install"]

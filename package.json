@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "test": "bun test",
+        "test": "bun run build:src && jest-roblox",
         "typecheck": "tsc --noEmit",
         "lint": "oxlint",
         "format": "bun fmt",
@@ -15,7 +15,8 @@
         "build:sandbox": "rojo build --output=out/sandbox.rbxl sandbox.project.json",
         "build": "bun run build:src && bun run build:place",
         "sandbox": "bun run build:sandbox && bun src/sandbox/open.js",
-        "docs": "typedoc && bun test/runProgressionEstimate.js",
+        "estimate": "bun run build:src && bun test/runProgressionEstimate.js",
+        "docs": "typedoc && bun run estimate",
         "dev": "rotor dev --rojo sandbox.project.json",
         "dev:main": "rotor dev",
         "dev:plugin": "bun --hot ./plugin/index.js"
@@ -29,11 +30,12 @@
     },
     "homepage": "https://github.com/evilbocchi/eternal-empire#readme",
     "devDependencies": {
+        "@isentinel/jest-roblox": "0.5.1",
         "@modelcontextprotocol/sdk": "^1.32.2",
         "@rbxts/compiler-types": "^3.0.0-types.0",
-        "@rbxts/types": "^1.0.963",
-        "@rotor-rbx/rotor": "^2.3.0",
-        "@types/bun": "^1.4.5",
+        "@rbxts/types": "^1.0.964",
+        "@antivivi/rotor": "^2.3.1",
+        "@typescript/native": "npm:typescript@^7.1.2",
         "@types/node": "^26.6.11",
         "axios": "^1.21.1",
         "concurrently": "^10.0.7",
@@ -54,8 +56,11 @@
         "typedoc-plugin-extras": "^4.0.1",
         "typedoc-plugin-missing-exports": "^4.1.4",
         "typedoc-plugin-rename-defaults": "^0.7.3",
-        "typescript": "=5.5.3",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
         "ws": "^8.23.1"
+    },
+    "overrides": {
+        "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "dependencies": {
         "@antivivi/lemon-signal": "^1.2.4",

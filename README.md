@@ -21,8 +21,7 @@ However, note that we strive to maintain things in a stable state. As such, chan
 
 ### Prerequisites
 
-- [Node.js 22+](https://nodejs.org/en/download)
-- [mise](https://mise.jdx.dev/installing-mise.html)
+- [mise](https://mise.jdx.dev/installing-mise.html) (installs Node.js, Bun, Rojo and r-engine)
 - [UI Labs (recommended)](https://ui-labs.luau.page/docs/installation)
 - React DevTools 4.9.0 (optional): `npm i -g react-devtools@4.9.0`
 
@@ -57,6 +56,19 @@ To set up the development environment for Eternal Empire, follow these steps:
     ```
 
 5. Connect to the Rojo server with the Roblox Studio plugin. Changes made to files in your code editor should now sync with Roblox Studio.
+
+### Test
+
+Specs in `src/tests` are compiled to Luau and run by [Jest Roblox](https://github.com/christopher-buss/jest-roblox-cli) in [r-engine](https://github.com/Anime-Vanguards/r-engine), which emulates a Roblox server. Roblox Studio isn't needed.
+
+```sh
+bun run test                                  # compile, then run every spec
+bunx jest-roblox src/tests/quest.spec.ts      # run one spec without recompiling (e.g. alongside `bun run dev`)
+bunx jest-roblox --coverage                   # coverage of the compiled Luau
+bun run estimate                              # progression estimate, written to docsout/PROGRESS_ESTIMATION.html
+```
+
+Use `bun run test`, not `bun test`: the latter is Bun's own test runner, which can't run these specs.
 
 ## Contributing
 

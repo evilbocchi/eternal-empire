@@ -6,7 +6,6 @@ import { packet } from "@rbxts/fletchette";
 import { OnoeNum } from "@rbxts/serikanum";
 import StringBuilder from "@rbxts/stringbuilder";
 import { Server } from "shared/api/APIExpose";
-import { IS_EDIT } from "shared/Context";
 import CurrencyBundle from "shared/currency/CurrencyBundle";
 import { CURRENCY_CATEGORIES, CURRENCY_DETAILS } from "shared/currency/CurrencyDetails";
 import Item from "shared/item/Item";
@@ -17,7 +16,7 @@ import Class0Shop from "shared/items/0/Class0Shop";
 declare global {
     interface InstanceInfo {
         /**
-         * The last scanned droplet text output (only populated in edit mode for testing).
+         * The last scanned droplet text output.
          */
         scannerOutput?: string;
     }
@@ -206,11 +205,7 @@ export = new Item(script.Name)
             builder.append("\nTOTAL: ").append(dropletValue.coalesce().toString(true));
 
             const outputText = builder.toString();
-
-            // Expose output in edit mode for testing
-            if (IS_EDIT) {
-                modelInfo.scannerOutput = outputText;
-            }
+            modelInfo.scannerOutput = outputText;
 
             textChangedPacket.toAllClients(
                 model,

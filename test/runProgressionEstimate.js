@@ -1,38 +1,62 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { unwrapModule } from "./bun/compiler/plugin";
-import * as runtime from "./bun/runtime";
-import { rbxOutput } from "./bun/runtime/lua";
-import { installSandbox } from "./bun/sandbox";
 
-const outputDir = path.join(import.meta.dirname, "..", "docsout");
+const rootDir = path.join(import.meta.dirname, "..");
+const outputDir = path.join(rootDir, "docsout");
 const outputPrefix = path.join(outputDir, "PROGRESS_ESTIMATION");
 
-function estimateProgression(logs) {
-    const output = { ...rbxOutput };
-    rbxOutput.print = (message) => logs.push(message);
-    rbxOutput.warn = (message) => logs.push(`Warning: ${message}`);
-    rbxOutput.error = (message) => logs.push(`Error: ${message}`);
+/** Printed by src/tests/estimateProgression.ts in front of the JSON report. */
+const REPORT_MARKER = "@@progression-report@@";
 
-    let cleanup;
+function estimateProgression(logs) {
+    // prettier-ignore
+    const args = [
+        "run",
+        "--harness", "out/tests/estimateProgression.luau",
+        "--rojo", "sandbox.project.json",
+        "--run-context", "server",
+        "--seconds", "1",
+        "--script-timeout", "0", // the estimate is a single long computation
+        "--native",
+        "--host-clock",
+        "--offline",
+    ];
+    const result = spawnSync("r-engine", args, {
+        cwd: rootDir,
+        encoding: "utf8",
+        maxBuffer: 256 * 1024 * 1024,
+    });
+    if (result.error) throw new Error("Could not start r-engine. Run `mise install` first.", { cause: result.error });
+
+    let run;
     try {
-        installSandbox(runtime);
-        // Load game modules only after the compiler and sandbox globals are installed.
-        const Sandbox = unwrapModule(require("../src/shared/Sandbox")).default;
-        Sandbox.synthesise();
-        const ignite = unwrapModule(require("../src/shared/hamster/manuallyIgniteFlamework")).default;
-        ({ cleanup } = ignite());
-        const { Server } = unwrapModule(require("../src/shared/api/APIExpose"));
-        const report = Server.ProgressEstimation.estimate();
-        if (runtime.threadErrors.length > 0) {
-            throw new AggregateError(runtime.threadErrors, "Roblox task or signal handler failed");
-        }
-        return report;
-    } finally {
-        cleanup?.();
-        runtime.scheduler.dispose();
-        Object.assign(rbxOutput, output);
+        run = JSON.parse(result.stdout);
+    } catch {
+        throw new Error(`r-engine exited with code ${result.status} and no result:\n${result.stderr}`);
     }
+
+    let report;
+    const errors = [];
+    for (const { kind, message, trace } of run.output) {
+        if (message.startsWith(REPORT_MARKER)) {
+            report = JSON.parse(message.slice(REPORT_MARKER.length));
+        } else if (kind === "error") {
+            errors.push(trace ? `${message}\n${trace}` : message);
+        } else if (message !== "@done") {
+            logs.push(kind === "print" ? message : `${kind}: ${message}`);
+        }
+    }
+    // Errors in tasks and signal handlers do not stop the harness, but the report can't be trusted after one.
+    if (errors.length > 0) throw new Error(`Luau errors during the estimate:\n${errors.join("\n")}`);
+    if (result.status !== 0) throw new Error(`r-engine failed (${result.status}): ${run.failure ?? result.stderr}`);
+    if (report === undefined) throw new Error("The harness finished without printing a report.");
+    return report;
+}
+
+/** Entries of a JSON object whose key order comes from an unordered Luau table. */
+function sortedEntries(object) {
+    return Object.entries(object).sort(([a], [b]) => (a < b ? -1 : 1));
 }
 
 function csvEscape(value) {
@@ -47,8 +71,12 @@ function writeCsv(name, header, rows) {
 
 function writeReport(report) {
     const { limitingCurrencyCounts, ...summary } = report.summary;
-    writeCsv("summary", ["metric", "value"], Object.entries(summary));
-    writeCsv("limiting", ["currency", "count"], Object.entries(limitingCurrencyCounts));
+    writeCsv("summary", ["metric", "value"], sortedEntries(summary));
+    writeCsv(
+        "limiting",
+        ["currency", "count"],
+        sortedEntries(limitingCurrencyCounts).sort(([, a], [, b]) => b - a),
+    );
     const columns = [
         "order",
         "itemId",
@@ -72,7 +100,7 @@ function writeReport(report) {
         ["rank", "itemName", "timeLabel", "timeSeconds"],
         report.topLongest.map((entry) => [entry.rank, entry.itemName, entry.timeLabel, entry.timeSeconds]),
     );
-    writeCsv("profiling", ["metric", "value"], Object.entries(report.profiling));
+    writeCsv("profiling", ["metric", "value"], sortedEntries(report.profiling));
     const unobtainedColumns = ["itemId", "itemName", "difficulty", "reason"];
     writeCsv(
         "unobtained",
@@ -82,7 +110,7 @@ function writeReport(report) {
 }
 
 const logs = [];
-const meta = { status: "success", detail: "Progression estimated in the Bun sandbox." };
+const meta = { status: "success", detail: "Progression estimated in r-engine." };
 fs.mkdirSync(outputDir, { recursive: true });
 fs.copyFileSync(path.join(import.meta.dirname, "templates", "progressionDashboard.html"), `${outputPrefix}.html`);
 try {

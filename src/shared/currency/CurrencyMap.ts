@@ -18,8 +18,6 @@ declare global {
 }
 
 namespace CurrencyMap {
-    const ONE = new OnoeNum(1);
-
     /**
      * Mutates the given base currency map to use OnoeNum for all amounts.
      * @param baseCurrencyMap The base currency map to wrap.
@@ -168,7 +166,8 @@ namespace CurrencyMap {
         const result = inplace === true ? map : new Map<Currency, OnoeNum>();
 
         for (const [currency, amount] of map) {
-            result.set(currency, amount.mul(other.get(currency) ?? ONE));
+            const by = other.get(currency);
+            result.set(currency, by === undefined ? amount : amount.mul(by));
         }
         return result;
     }
@@ -202,7 +201,8 @@ namespace CurrencyMap {
         const result = inplace === true ? map : new Map<Currency, OnoeNum>();
 
         for (const [currency, amount] of map) {
-            result.set(currency, amount.div(other.get(currency) ?? ONE));
+            const by = other.get(currency);
+            result.set(currency, by === undefined ? amount : amount.div(by));
         }
         return result;
     }
@@ -236,7 +236,8 @@ namespace CurrencyMap {
         const result = inplace === true ? map : new Map<Currency, OnoeNum>();
 
         for (const [currency, amount] of map) {
-            result.set(currency, amount.pow(other.get(currency) ?? ONE));
+            const by = other.get(currency);
+            result.set(currency, by === undefined ? amount : amount.pow(by));
         }
         return result;
     }

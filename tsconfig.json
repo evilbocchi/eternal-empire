@@ -2,12 +2,10 @@
     "compilerOptions": {
         // required
         "allowSyntheticDefaultImports": true,
-        "downlevelIteration": true,
         "jsx": "react",
         "jsxFactory": "React.createElement",
         "jsxFragmentFactory": "React.createFragment",
         "module": "commonjs",
-        "moduleResolution": "Node",
         "noLib": true,
         "resolveJsonModule": true,
         "forceConsistentCasingInFileNames": true,
@@ -24,7 +22,14 @@
         // configurable
         "rootDir": "src",
         "outDir": "out",
-        "baseUrl": "src",
+        "paths": {
+            "client/*": ["./src/client/*"],
+            "server/*": ["./src/server/*"],
+            "services": ["./src/services"],
+            "shared/*": ["./src/shared/*"],
+            "sharedfirst/*": ["./src/sharedfirst/*"],
+            "tests/*": ["./src/tests/*"]
+        },
         "incremental": true,
         "tsBuildInfoFile": "out/tsconfig.tsbuildinfo",
         "experimentalDecorators": true,

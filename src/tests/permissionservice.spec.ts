@@ -105,13 +105,17 @@ describe("PermissionsService", () => {
             let count = 0;
             const command = new Command("permtest1").setExecute(() => count++).setPermissionLevel(2);
 
-            jest.spyOn(jest.globalEnv, "print").mockImplementation((data) => {
-                expect(data).toBe("You do not have access to this command.");
-            });
+            // The packet behind this needs a real Player, which scripts cannot create.
+            const messages = new Array<string>();
+            const sendSpy = jest
+                .spyOn(Server.ChatHook, "sendPrivateMessage")
+                .mockImplementation((_self: unknown, ...args: unknown[]) => messages.push(args[1] as string));
 
             Server.Command.parseCommandInvocation(command, player, `/permtest1 arg1 arg2`);
+            sendSpy.mockRestore();
 
             expect(count).toBe(0);
+            expect(messages).toEqual(["You do not have access to this command."]);
         });
 
         it("executes command when permission level is sufficient", () => {

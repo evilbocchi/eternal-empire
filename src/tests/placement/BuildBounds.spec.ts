@@ -44,6 +44,7 @@ describe("BuildBounds", () => {
             const originalSize = bounds.canvasSize;
 
             gridPart.Size = new Vector3(60, 1, 60);
+            task.wait(); // property signals are deferred
             const newSize = bounds.canvasSize;
 
             expect(newSize).toBeDefined();

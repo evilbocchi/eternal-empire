@@ -1,8 +1,9 @@
-import { beforeAll, beforeEach, expect, jest } from "@rbxts/jest-globals";
+import { afterEach, beforeAll, beforeEach, expect, jest } from "@rbxts/jest-globals";
 import { OnoeNum } from "@rbxts/serikanum";
 import { Server } from "shared/api/APIExpose";
 import manuallyIgniteFlamework from "shared/hamster/manuallyIgniteFlamework";
 import Sandbox from "shared/Sandbox";
+import preparePlace from "tests/place";
 
 declare global {
     /**
@@ -83,6 +84,9 @@ expect.extend({
     },
 });
 
+// Runs before the spec file loads, since specs may import modules that need it.
+preparePlace();
+
 // Suppress noisy console output during tests
 const suppressedPrintPatterns = [
     "Weather changed to:",
@@ -101,6 +105,10 @@ jest.spyOn(jest.globalEnv, "print").mockImplementation((...args: unknown[]) => {
     }
 });
 
+// Jest only sees errors raised on a test's own thread. Collect the ones from tasks and signal handlers too.
+const scriptErrors = new Array<string>();
+game.GetService("ScriptContext").Error.Connect((message, stackTrace) => scriptErrors.push(`${message}\n${stackTrace}`));
+
 beforeEach(() => {
     // The sandbox has items placed around y=0 by default, so to avoid interference
     // we relocate baseplate to somewhere far below the sandbox items.
@@ -115,3 +123,11 @@ beforeAll(() => {
     manuallyIgniteFlamework();
     Server.Data.softWipe();
 }, 30_000);
+
+afterEach(() => {
+    task.wait(); // let deferred work and its error events run
+    if (scriptErrors.isEmpty()) return;
+    const errors = scriptErrors.join("\n");
+    scriptErrors.clear();
+    throw `Task or signal handler failed: ${errors}`;
+});

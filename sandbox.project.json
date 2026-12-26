@@ -220,5 +220,5 @@
             }
         }
     },
-    "globIgnorePaths": ["**/package.json", "**/tsconfig.json"]
+    "globIgnorePaths": ["**/package.json", "**/tsconfig.json", "**/*.cov-map.json"]
 }

@@ -3,6 +3,7 @@
 /include
 /docsout
 /coverage
+/.jest-roblox
 *.tsbuildinfo
 flamework.build
 *.build
