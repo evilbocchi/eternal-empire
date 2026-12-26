@@ -1,7 +1,6 @@
 {
     "compilerOptions": {
         // required
-        "allowSyntheticDefaultImports": true,
         "jsx": "react",
         "jsxFactory": "React.createElement",
         "jsxFragmentFactory": "React.createFragment",
